@@ -1,0 +1,1309 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="wave">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 22 — مختبر الهندسة البصرية والفوتونيات | Optical Engineering &amp; Photonics Lab</title>
+<meta name="description" content="مختبر جامعي تفاعلي: انكسار سنيل وفريسنل وبروستر وانعكاس كلي، عدسة رقيقة وقرص Airy وحد رايلي، حيود وتداخل ومحززة، حزمة غاوسية وليزر، ليف بصري NA وV، غشاء رقيق وتماسك ومايكلسون، إشعاعية وكاشف وفوتونات وضوضاء طلقة وبلانك، وتحليل طيف CSV ذروة وFWHM — محسوب لحظياً بحدود نموذج موثقة. Interactive university lab: Snell/Fresnel/Brewster/TIR, thin lens/Airy/Rayleigh, diffraction/grating, Gaussian beam, optical fibre NA/V, thin film/coherence/Michelson, radiometry/photodetector/shot noise/Planck, and spectrum CSV peak/FWHM — computed live with documented limits.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2246%22 fill=%22%23f43f3f%22/></svg>">
+<meta name="author" content="Developer Mortada">
+<meta property="og:title" content="LAB 22 — Optical Engineering &amp; Photonics Lab">
+<meta property="og:description" content="MURTAZA ENGINEERING &amp; TECHNOLOGY LABS — Developer: MURTAZA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-optics-photonics/">
+<style>
+
+:root{--bg:#050b18;--bg2:#0a1428;--card:#0d1a33;--card2:#101f3d;--ink:#eaf4ff;--mut:#9db8d8;--em:#34ffb2;--ice:#38e1ff;--vio:#8a7dff;--pink:#ff5ea8;--warn:#ffd166;--bad:#ff6b6b;--line:rgba(56,225,255,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(138,125,255,.22),transparent 60%),radial-gradient(1000px 500px at 10% 0%,rgba(52,255,178,.14),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px;position:relative;z-index:1}
+header.hero{padding:34px 0 10px;text-align:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--em);font-size:.82rem}
+h1{font-size:clamp(1.6rem,5vw,2.9rem);margin:.25em 0 .15em;line-height:1.3}
+.sub{color:var(--mut);max-width:880px;margin:0 auto}
+.dev{font-weight:800;color:var(--ice)}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.btn,button.act,label.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn:hover,button.act:hover,label.act:hover{background:rgba(56,225,255,.18)}
+button.act.primary{background:linear-gradient(90deg,rgba(52,255,178,.25),rgba(56,225,255,.25))}
+.langbar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.langbar button{min-width:88px}
+.langbar button[aria-pressed="true"]{background:rgba(52,255,178,.28);border-color:var(--em)}
+section{margin-top:34px}
+h2{font-size:clamp(1.3rem,3.4vw,1.9rem);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:940px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;min-height:104px}
+.kpi .kl{color:var(--mut);font-size:.86rem;font-weight:700}
+.kpi .kv{font-size:clamp(1.02rem,4.2vw,1.45rem);font-weight:900;color:var(--em);direction:ltr;text-align:start;unicode-bidi:isolate;word-break:break-word;overflow-wrap:anywhere;line-height:1.3}
+.kpi.warn{border-color:rgba(255,209,102,.75)}.kpi.warn .kv{color:var(--warn)}
+.kpi.bad{border-color:rgba(255,107,107,.8)}.kpi.bad .kv{color:var(--bad)}
+.kpi .ku{color:var(--ice);font-size:.85rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2>*{min-width:0}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px 16px}
+.ctl label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.ctl .row{display:flex;align-items:center;gap:8px}
+.ctl input[type=number],.ctl input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem;direction:ltr}
+.ctl select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem}
+.ctl .unit{color:var(--mut);font-size:.85rem;white-space:nowrap}
+textarea{width:100%;min-height:110px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.results{margin-top:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:8px 10px;border-bottom:1px solid rgba(56,225,255,.16);text-align:start;vertical-align:top}
+th{color:var(--ice)}
+td.v{font-weight:800;color:var(--em);direction:ltr;text-align:end;white-space:nowrap;unicode-bidi:isolate}
+html[dir=ltr] td.v{text-align:right}
+.warnbox{margin-top:12px;display:grid;gap:8px}
+.warn{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.1);color:#ffe9b0;border-radius:12px;padding:10px 12px;font-weight:700}
+.warn.bad{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.1);color:#ffc4c4}
+.warn.ok{border-color:rgba(52,255,178,.5);background:rgba(52,255,178,.08);color:#c9ffe9}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.65);border:1px solid var(--line);border-radius:16px;direction:ltr}
+.figcap{color:var(--mut);font-size:.9rem;margin-top:6px}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(4,10,26,.6);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.filewrap{position:relative;display:inline-flex}
+.filewrap input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.filewrap input[type=file]:focus-visible+label{outline:3px solid var(--em);outline-offset:2px}
+#eventLog{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+#eventLog li{border:1px solid rgba(56,225,255,.18);border-radius:10px;padding:7px 10px;color:var(--mut);font-size:.92rem}
+#eventLog b{color:var(--ice)}
+footer{margin-top:44px;text-align:center;color:var(--mut)}
+footer .card{padding:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Sabouna AI */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#ff9a9a,#f43f3f 45%,#b3001b 100%);box-shadow:0 12px 34px rgba(244,63,63,.5);cursor:pointer;z-index:60;padding:0}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:6px;height:8px;background:#141414;border-radius:50%;left:3.5px;top:4.5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:18px;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:linear-gradient(180deg,#12244a,#0a1730);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:61;overflow:hidden}
+#sabPanel.open{display:flex}
+#sabHead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:900}
+#sabHead button{background:none;border:none;color:var(--ink);font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:12px 14px;overflow-y:auto;display:grid;gap:8px;flex:1}
+.msg{border-radius:14px;padding:9px 12px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(56,225,255,.12);justify-self:start}
+.msg.user{background:rgba(52,255,178,.18);justify-self:end}
+#sabQuick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#sabQuick button{border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:44px;font-size:.85rem}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:8px 10px;font-size:1rem}
+@media(max-width:480px){.kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.card{padding:14px}table{min-width:250px}footer a{display:inline-block;padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+label.ctl{display:block}label.ctl>span:first-child{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.45);border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.tablewrap{overflow-x:auto}h3{margin:22px 0 8px}
+td.v{white-space:normal!important;overflow-wrap:anywhere}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+.filewrap:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.howto{margin-top:16px}.howto ol{margin:8px 0;padding-inline-start:22px;color:var(--mut)}
+
+
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — حركة محسوسة فوراً على الهاتف بدون لمس ===== */
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mz-spin{to{--mz-ang:360deg}}
+@keyframes mz-flow{to{background-position:200% 50%}}
+@keyframes mz-glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(56,225,255,.25),0 8px 32px rgba(0,0,0,.35),0 0 22px rgba(52,255,178,.10)}50%{box-shadow:0 0 0 1px rgba(138,125,255,.45),0 8px 32px rgba(0,0,0,.35),0 0 34px rgba(56,225,255,.28)}}
+@keyframes mz-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mz-pulse-ic{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(56,225,255,.4))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(52,255,178,.85))}}
+@keyframes mz-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mz-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+@keyframes mz-barflow{to{background-position:200% 0}}
+.mz-scene{position:relative;height:300px;max-width:1180px;margin:16px auto 8px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(120% 160% at 50% 0%,rgba(20,60,110,.55),rgba(4,10,26,.92) 65%);
+ border:1px solid rgba(56,225,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(56,225,255,.18),inset 0 0 60px rgba(138,125,255,.12)}
+.mz-scene::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--mz-ang),#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:mz-spin 6s linear infinite}
+.mz-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mz-scene .mz-cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:900;letter-spacing:.16em;
+ font-size:.8rem;color:#c9f6ff;text-shadow:0 0 14px rgba(56,225,255,.9);pointer-events:none}
+@media(max-width:640px){.mz-scene{height:270px;margin-inline:10px}}
+h1{background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:mz-flow 7s linear infinite;filter:drop-shadow(0 0 16px rgba(56,225,255,.35))}
+.card,.kpi,.tile,.panel,.stat,.glass{position:relative;overflow:hidden;animation:mz-glowpulse 4.5s ease-in-out infinite}
+.card:nth-child(3n),.kpi:nth-child(3n){animation-delay:1.2s}.card:nth-child(3n+1),.kpi:nth-child(3n+1){animation-delay:2.4s}
+.card::before,.kpi::before,.panel::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 5s linear infinite}
+.ic,svg.ic,.icon{animation:mz-float 3.6s ease-in-out infinite;transform-origin:center}
+.card .ic,.kpi .ic{animation:mz-pulse-ic 3s ease-in-out infinite}
+h2{position:relative}
+h2::after{content:"";display:block;height:3px;width:min(220px,60%);margin-top:8px;border-radius:3px;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 4s linear infinite}
+button,.btn,.act{position:relative;overflow:hidden}
+button::after,.btn::after,.act::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:mz-shine 3.8s ease-in-out infinite}
+img{animation:mz-kenburns 14s ease-in-out infinite alternate}
+.mz-particles{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55;filter:saturate(1.7) brightness(1.6)}
+@media(prefers-reduced-motion:reduce){.mz-scene::before,h1,.card,.kpi,.tile,.panel,.stat,.glass,.ic,svg.ic,.icon,
+ h2::after,button::after,.btn::after,.act::after,img,.card::before,.kpi::before,.panel::before{animation:none!important}
+ .mz-particles{display:none}}
+
+
+#csvFile:focus-visible+label.act{outline:3px solid var(--em);outline-offset:2px}
+[aria-invalid="true"]{border-color:var(--bad)!important;box-shadow:0 0 0 2px rgba(255,107,107,.55)}
+button:disabled{opacity:.5;cursor:wait}
+canvas.plot{width:100%;height:auto;display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+<noscript><p style="padding:14px;border:1px solid #ffd166;border-radius:12px">هذا المختبر التفاعلي يحتاج JavaScript للحسابات الحية. · This interactive lab needs JavaScript for live calculations.</p></noscript>
+<header class="hero">
+<div class="kicker">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 22</div>
+<h1 data-ar="مختبر الهندسة البصرية والفوتونيات" data-en="Optical Engineering &amp; Photonics Lab">مختبر الهندسة البصرية والفوتونيات</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية: انكسار سنيل وفريسنل وزاوية بروستر والانعكاس الكلي، عدسة رقيقة وقرص Airy وحد رايلي وعمق مجال تقريبي موسوم، حيود وتداخل ومحززة، حزمة غاوسية بمدى رايلي، ليف بصري NA ورقم V، غشاء رقيق وتماسك وهدب مايكلسون، إشعاعية وكاشف ضوئي وضوضاء طلقة وطيف بلانك، وتحليل طيف من CSV — كل نموذج مبسط أو تقريبي موسوم وحدوده موثقة، بلا ادعاء قياسات حقيقية." data-en="An interactive university lab with real calculations: Snell refraction, Fresnel coefficients, Brewster angle and total internal reflection; thin lens, Airy disk, Rayleigh limit and labelled approximate depth of field; diffraction, interference and grating; Gaussian beam and Rayleigh range; optical fibre NA and V-number; thin film, coherence and Michelson fringes; radiometry, photodetector, shot noise and Planck spectrum; and spectrum-from-CSV analysis — every simplified or approximate model is labelled with documented limits, and no real measurements are claimed.">مختبر جامعي تفاعلي: انكسار وعدسة وحيود وحزمة غاوسية وليف وغشاء رقيق وكاشف وCSV طيف — نماذج موسومة وحدود موثقة.</p>
+<p class="dev" data-ar="المطور مرتضى / Developer Mortada · Developer: MURTAZA" data-en="Developer Mortada / المطور مرتضى · Developer: MURTAZA">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<nav class="top" aria-label="أقسام المختبر" data-ar-label="أقسام المختبر" data-en-label="Lab sections">
+<a class="btn" href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a class="btn" href="#refraction" data-ar="الانكسار وفريسنل" data-en="Refraction &amp; Fresnel">الانكسار وفريسنل</a>
+<a class="btn" href="#lens" data-ar="العدسة والتصوير" data-en="Lens &amp; imaging">العدسة والتصوير</a>
+<a class="btn" href="#diffraction" data-ar="الحيود والتداخل" data-en="Diffraction &amp; interference">الحيود والتداخل</a>
+<a class="btn" href="#gaussian" data-ar="الحزمة الغاوسية" data-en="Gaussian beam">الحزمة الغاوسية</a>
+<a class="btn" href="#fibre" data-ar="الليف البصري" data-en="Optical fibre">الليف البصري</a>
+<a class="btn" href="#film" data-ar="الغشاء الرقيق" data-en="Thin film">الغشاء الرقيق</a>
+<a class="btn" href="#detector" data-ar="الإشعاعية والكاشف" data-en="Radiometry &amp; detector">الإشعاعية والكاشف</a>
+<a class="btn" href="#data" data-ar="طيف CSV" data-en="Spectrum CSV">طيف CSV</a>
+<a class="btn" href="#theory" data-ar="النظرية والحدود" data-en="Theory &amp; limits">النظرية والحدود</a>
+<a class="btn" href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a>
+</nav>
+<div class="langbar" role="group" aria-label="اللغة" data-ar-label="اللغة" data-en-label="Language">
+<button type="button" class="act" id="langAr" aria-pressed="true">العربية</button>
+<button type="button" class="act" id="langEn" aria-pressed="false">English</button>
+</div>
+</header>
+
+<section id="dashboard">
+<h2 data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</h2>
+<p class="lead" data-ar="14 مؤشراً محسوباً لحظياً من وحدات الانكسار والعدسة والحيود والحزمة الغاوسية والليف والغشاء والكاشف أدناه — غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً. لا أرقام زينة." data-en="14 indicators computed live from the refraction, lens, diffraction, Gaussian-beam, fibre, thin-film and detector modules below — change any value and the dashboard and charts update instantly. No decorative numbers.">14 مؤشراً محسوباً لحظياً — غيّر أي قيمة وستتحدث اللوحة فوراً.</p>
+<div class="kpis" id="kpis"></div>
+<div class="card howto">
+<h3 data-ar="طريقة الاستخدام" data-en="How to use">طريقة الاستخدام</h3>
+<ol>
+<li data-ar="ابدأ من لوحة التحكم: 14 مؤشراً حياً من الوحدات السبع الأولى (وحدة CSV منفصلة). الوحدات مستقلة: لكل وحدة طولها الموجي الخاص." data-en="Start at the dashboard: 14 live indicators from the first seven modules (CSV module is separate). Modules are independent: each has its own wavelength.">ابدأ من لوحة التحكم: 14 مؤشراً حياً.</li>
+<li data-ar="غيّر n1 وn2 وزاوية السقوط وراقب زاوية الانكسار وانعكاسية فريسنل؛ اجعل n1&gt;n2 وارفع الزاوية لتجربة الانعكاس الكلي." data-en="Change n1, n2 and incidence angle; watch refraction angle and Fresnel reflectance. Set n1&gt;n2 and raise the angle to reach total internal reflection.">غيّر n1 وn2 وزاوية السقوط.</li>
+<li data-ar="حرّك بعد الجسم do حول البعد البؤري f وراقب بعد الصورة والتكبير وقرص Airy مقابل حجم البكسل." data-en="Move object distance do around focal length f; watch image distance, magnification and Airy disk versus pixel size.">حرّك do حول f.</li>
+<li data-ar="اضبط الشق والمسافة وعدد شقوق المحززة وراقب تباعد الهدب وقدرة الفصل ونمط الشدة sinc²·cos²." data-en="Tune slit, separation and grating groove count; watch fringe spacing, resolving power and the sinc²·cos² intensity pattern.">اضبط الشق والمحززة.</li>
+<li data-ar="جرّب خصر الحزمة w0 وM² لمدى رايلي، ثم NA ورقم V في الليف، وسمك الغشاء وطول التماسك، وكفاءة الكاشف وSNR." data-en="Try beam waist w0 and M² for Rayleigh range, then fibre NA and V-number, film thickness and coherence length, and detector QE and SNR.">جرّب الحزمة والليف والغشاء والكاشف.</li>
+<li data-ar="استورد CSV طيف wavelength_nm,value لاستخراج الذروة وFWHM، وصدّر CSV/JSON، واسأل صابونة AI عن بياناتك الحية." data-en="Import a spectrum CSV wavelength_nm,value to extract peak and FWHM, export CSV/JSON, and ask Sabouna AI about your live data.">استورد CSV وصدّر النتائج واسأل صابونة AI.</li>
+</ol>
+<div class="btnrow">
+<button type="button" class="act primary" id="exportCsv" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button>
+<button type="button" class="act" id="exportJson" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button>
+</div>
+<h3 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h3>
+<ul id="eventLog" aria-live="polite"></ul>
+</div>
+</section>
+
+<section id="refraction">
+<h2 data-ar="١ — الانكسار وفريسنل" data-en="1 — Refraction &amp; Fresnel">١ — الانكسار وفريسنل</h2>
+<p class="lead" data-ar="قانون سنيل n1·sinθi=n2·sinθt، وزاوية حرجة θc=asin(n2/n1) عند n1&gt;n2 مع انعكاس كلي داخلي فوقها، وانعكاسيتا فريسنل Rs وRp لوسطين عديمي الامتصاص ومتوسطهما للضوء غير المستقطب R=(Rs+Rp)/2، وزاوية بروستر θB=atan(n2/n1) حيث Rp=0، وسرعة طور c/n2 وطول موجي في الوسط λ/n2. مؤشرات انكسار ثابتة عند الطول الموجي المدخل — التشتت n(λ) غير مشمول." data-en="Snell's law n1·sinθi=n2·sinθt, critical angle θc=asin(n2/n1) when n1&gt;n2 with total internal reflection above it, Fresnel reflectances Rs and Rp for lossless media and their unpolarised mean R=(Rs+Rp)/2, Brewster angle θB=atan(n2/n1) where Rp=0, phase velocity c/n2 and wavelength in medium λ/n2. Refractive indices are fixed at the entered wavelength — dispersion n(λ) is not included.">قانون سنيل n1·sinθi=n2·sinθt وانعكاسيتا فريسنل Rs وRp وزاوية بروستر والانعكاس الكلي.</p>
+<div class="card">
+<div class="controls" id="refractionCtl"></div>
+<div class="results" id="refractionOut"></div>
+<div class="warnbox" role="status" id="refractionWarn"></div>
+<canvas class="plot" id="refractionCanvas" width="1100" height="520" role="img" aria-label="انعكاسية فريسنل مقابل زاوية السقوط" data-ar-label="انعكاسية فريسنل Rs وRp وغير المستقطبة مقابل زاوية السقوط" data-en-label="Fresnel reflectances Rs, Rp and unpolarised versus incidence angle"></canvas>
+<p class="figcap" data-ar="Rs وRp وR غير المستقطبة مقابل زاوية السقوط؛ Rp تلامس الصفر عند بروستر، وكلها 100٪ فوق الزاوية الحرجة إن وجدت." data-en="Rs, Rp and unpolarised R versus incidence angle; Rp touches zero at Brewster, and all reach 100% above the critical angle if one exists.">Rs وRp وR مقابل زاوية السقوط.</p>
+</div>
+</section>
+
+<section id="lens">
+<h2 data-ar="٢ — عدسة رقيقة وتصوير" data-en="2 — Thin lens &amp; imaging">٢ — عدسة رقيقة وتصوير</h2>
+<p class="lead" data-ar="معادلة العدسة الرقيقة 1/f=1/do+1/di وتكبير عرضي m=−di/do وقدرة P=1/f بالديوبتر، وعدد بؤري N=f/D، ونصف قطر قرص Airy ‏1.22λN وحد رايلي الزاوي 1.22λ/D لفتحة دائرية، ومسافة فرط بؤري وعمق مجال بصيغة مبسطة موسومة بدائرة تشوش مساوية لحجم البكسل المدخل. تقريب محوري (paraxial) لعدسة رقيقة مثالية — الزيوغ وسمك العدسة غير مشمولة." data-en="Thin-lens equation 1/f=1/do+1/di, transverse magnification m=−di/do, power P=1/f in dioptres, f-number N=f/D, Airy-disk radius 1.22λN and Rayleigh angular limit 1.22λ/D for a circular aperture, plus hyperfocal distance and depth of field from a labelled simplified formula with circle of confusion equal to the entered pixel size. Paraxial ideal thin lens — aberrations and lens thickness are not included.">معادلة عدسة رقيقة 1/f=1/do+1/di وقرص Airy وحد رايلي وعمق مجال مبسط موسوم.</p>
+<div class="card">
+<div class="controls" id="lensCtl"></div>
+<div class="results" id="lensOut"></div>
+<div class="warnbox" role="status" id="lensWarn"></div>
+<canvas class="plot" id="lensCanvas" width="1100" height="520" role="img" aria-label="بعد الصورة مقابل بعد الجسم" data-ar-label="بعد الصورة di مقابل بعد الجسم do لعدسة رقيقة" data-en-label="Image distance di versus object distance do for a thin lens"></canvas>
+<p class="figcap" data-ar="بعد الصورة di مقابل بعد الجسم do؛ الخط المتقطع عند di=f، والنقطة عند قيمك الحالية. di السالب صورة افتراضية." data-en="Image distance di versus object distance do; dashed line at di=f, dot at your current values. Negative di means a virtual image.">di مقابل do؛ di السالب صورة افتراضية.</p>
+</div>
+</section>
+
+<section id="diffraction">
+<h2 data-ar="٣ — حيود وتداخل ومحززة" data-en="3 — Diffraction, interference &amp; grating">٣ — حيود وتداخل ومحززة</h2>
+<p class="lead" data-ar="أول حد أدنى لحيود شق مفرد asin(λ/a)، وتباعد هدب شق مزدوج Δy=λL/d (تقريب زاوية صغيرة موسوم)، ومعادلة محززة d·sinθ=mλ بنفس مسافة d المدخلة (تحذير صريح إن mλ&gt;d فلا رتبة منتشرة)، وقدرة فصل محززة R=mN وعرض خط Δλ=λ/(mN)، ونمط شدة شق مزدوج حقيقي I∝sinc²(πa·sinθ/λ)·cos²(πd·sinθ/λ) على شاشة بعيدة. فراونهوفر: شاشة بعيدة وموجة مستوية وفتحات مثالية." data-en="Single-slit first minimum asin(λ/a), double-slit fringe spacing Δy=λL/d (labelled small-angle approximation), grating equation d·sinθ=mλ using the same entered spacing d (explicit warning if mλ&gt;d: no propagating order), grating resolving power R=mN and line width Δλ=λ/(mN), and the true double-slit intensity I∝sinc²(πa·sinθ/λ)·cos²(πd·sinθ/λ) on a distant screen. Fraunhofer regime: distant screen, plane wave, ideal apertures.">حيود شق وتباعد هدب ومعادلة محززة وقدرة فصل ونمط sinc²·cos².</p>
+<div class="card">
+<div class="controls" id="diffractionCtl"></div>
+<div class="results" id="diffractionOut"></div>
+<div class="warnbox" role="status" id="diffractionWarn"></div>
+<canvas class="plot" id="diffractionCanvas" width="1100" height="520" role="img" aria-label="شدة الشق المزدوج على الشاشة" data-ar-label="شدة الشق المزدوج النسبية مقابل موضع الشاشة" data-en-label="Relative double-slit intensity versus screen position"></canvas>
+<p class="figcap" data-ar="شدة نسبية sinc²·cos² مقابل موضع الشاشة؛ الغلاف العريض حيود الشق والهدب الدقيقة تداخل الشقين." data-en="Relative sinc²·cos² intensity versus screen position; broad envelope is single-slit diffraction, fine fringes are two-slit interference.">شدة sinc²·cos² مقابل موضع الشاشة.</p>
+</div>
+</section>
+
+<section id="gaussian">
+<h2 data-ar="٤ — حزمة غاوسية وليزر" data-en="4 — Gaussian beam &amp; laser">٤ — حزمة غاوسية وليزر</h2>
+<p class="lead" data-ar="حزمة غاوسية TEM00 بمعامل جودة M²: مدى رايلي zR=πw0²/(M²λ)، ونصف قطر حزمة w(z)=w0√(1+(z/zR)²)، وتباعد نصف زاوية θ=M²λ/(πw0)، وانحناء جبهة موجة R(z)=z[1+(zR/z)²] (عند z=0 لانهائي ويُعرض —)، وشدة ذروة I0=2P/(πw(z)²)، وطور غوي atan(z/zR). نموذج محوري بلا قص فتحة ولا انكسار حراري." data-en="TEM00 Gaussian beam with quality factor M²: Rayleigh range zR=πw0²/(M²λ), beam radius w(z)=w0√(1+(z/zR)²), half-angle divergence θ=M²λ/(πw0), wavefront curvature R(z)=z[1+(zR/z)²] (infinite at z=0, shown as —), peak intensity I0=2P/(πw(z)²), and Gouy phase atan(z/zR). Paraxial model: no aperture clipping or thermal lensing.">حزمة غاوسية: zR وw(z) وتباعد وانحناء وشدة ذروة.</p>
+<div class="card">
+<div class="controls" id="gaussianCtl"></div>
+<div class="results" id="gaussianOut"></div>
+<div class="warnbox" role="status" id="gaussianWarn"></div>
+<canvas class="plot" id="gaussianCanvas" width="1100" height="520" role="img" aria-label="نصف قطر الحزمة مقابل المسافة" data-ar-label="نصف قطر الحزمة الغاوسية w(z) مقابل المسافة من الخصر" data-en-label="Gaussian beam radius w(z) versus distance from waist"></canvas>
+<p class="figcap" data-ar="w(z) مقابل z؛ عند z=zR يكبر نصف القطر √2 مرة، وبعيداً عنه يقترب من خط التباعد." data-en="w(z) versus z; at z=zR the radius grows by √2, and far beyond it approaches the divergence line.">w(z) مقابل z.</p>
+</div>
+</section>
+
+<section id="fibre">
+<h2 data-ar="٥ — ليف بصري" data-en="5 — Optical fibre">٥ — ليف بصري</h2>
+<p class="lead" data-ar="ليف خطوة-مؤشر: فتحة عددية NA=√(ncore²−nclad²) وزاوية قبول asin(NA) في الهواء، ورقم V=2πa·NA/λ، وأحادي النمط عند V&lt;2.405، وعدد أنماط تقريبي موسوم V²/2 للخطوة-مؤشر متعدد الأنماط، وطول موجي قاطع، وخسارة كلية αL وقدرة خرج بقانون dB. بلا فقد انحناء أو وصلات أو تشتت لوني/نمطي." data-en="Step-index fibre: numerical aperture NA=√(ncore²−nclad²), acceptance angle asin(NA) in air, V-number V=2πa·NA/λ, single-mode when V&lt;2.405, labelled approximate mode count V²/2 for multimode step-index, cutoff wavelength, total loss αL and output power by the dB law. No bend, splice, chromatic or modal dispersion losses.">ليف خطوة-مؤشر: NA وV وأنماط تقريبية موسومة وخسارة dB.</p>
+<div class="card">
+<div class="controls" id="fibreCtl"></div>
+<div class="results" id="fibreOut"></div>
+<div class="warnbox" role="status" id="fibreWarn"></div>
+<canvas class="plot" id="fibreCanvas" width="1100" height="520" role="img" aria-label="قدرة الخرج مقابل طول الليف" data-ar-label="قدرة خرج الليف مقابل المسافة" data-en-label="Fibre output power versus distance"></canvas>
+<p class="figcap" data-ar="قدرة الخرج مقابل المسافة باضمحلال أسي من معامل التوهين المدخل؛ النقطة عند طولك الحالي." data-en="Output power versus distance, exponential decay from the entered attenuation; dot at your current length.">قدرة الخرج مقابل المسافة.</p>
+</div>
+</section>
+
+<section id="film">
+<h2 data-ar="٦ — غشاء رقيق وتماسك ومايكلسون" data-en="6 — Thin film, coherence &amp; Michelson">٦ — غشاء رقيق وتماسك ومايكلسون</h2>
+<p class="lead" data-ar="غشاء واحد متماسك عديم الامتصاص بين وسط سقوط وركيزة بمدخلاتك: انعكاسية دقيقة بمعاملات فريسنل المركبة للاستقطابين، ورتبة تداخل 2·nf·d·cosθt/λ، وانعكاسية ربع موجة موسومة عند السمك الأمثل λ/(4nf) بصيغة ((n0·nsub−nf²)/(n0·nsub+nf²))² عند سقوط عمودي، وطول تماسك تقريبي موسوم Lc=λ²/Δλ، وهدب مايكلسون 2ΔL/λ لإزاحة مرآة ΔL. تماسك كامل داخل الغشاء؛ خشونة وعدم تجانس غير مشمولة." data-en="One coherent lossless film between entered incident medium and substrate: exact reflectance from complex Fresnel coefficients for both polarisations, interference order 2·nf·d·cosθt/λ, labelled quarter-wave reflectance at optimal thickness λ/(4nf) from ((n0·nsub−nf²)/(n0·nsub+nf²))² at normal incidence, labelled approximate coherence length Lc=λ²/Δλ, and Michelson fringes 2ΔL/λ for mirror displacement ΔL. Fully coherent inside the film; roughness and inhomogeneity are not included.">غشاء متماسك: انعكاسية دقيقة ورتبة وربع موجة موسومة وتماسك ومايكلسون.</p>
+<div class="card">
+<div class="controls" id="filmCtl"></div>
+<div class="results" id="filmOut"></div>
+<div class="warnbox" role="status" id="filmWarn"></div>
+<canvas class="plot" id="filmCanvas" width="1100" height="520" role="img" aria-label="انعكاسية الغشاء مقابل السمك" data-ar-label="انعكاسية الغشاء الرقيق مقابل السمك مقسوماً على الطول الموجي" data-en-label="Thin-film reflectance versus thickness over wavelength"></canvas>
+<p class="figcap" data-ar="انعكاسية غير مستقطبة مقابل d/λ عند λ والزاوية الحاليتين؛ النقطة عند سمكك الحالي." data-en="Unpolarised reflectance versus d/λ at the current λ and angle; dot at your current thickness.">انعكاسية مقابل d/λ.</p>
+</div>
+</section>
+
+<section id="detector">
+<h2 data-ar="٧ — إشعاعية وكاشف ضوئي" data-en="7 — Radiometry &amp; photodetector">٧ — إشعاعية وكاشف ضوئي</h2>
+<p class="lead" data-ar="إشعاعية E=P/A، وطاقة فوتون E=hc/λ وفيض فوتونات P/E، واستجابية كاشف R=QE·eλ/(hc)، وتيار ضوئي I=R·P، وضوضاء طلقة √(2eIB) بعرض نطاق B (طلقة فقط: تيار مظلم وضوضاء حرارية غير مشمولة)، وSNR=I/in، وقمة فين λmax=b/T وقدرة جسم أسود σT⁴ وطيف بلانك نسبي. كفاءة كمومية QE≤1 بحد الإدخال." data-en="Irradiance E=P/A, photon energy E=hc/λ and photon flux P/E, detector responsivity R=QE·eλ/(hc), photocurrent I=R·P, shot noise √(2eIB) over bandwidth B (shot only: dark current and thermal noise not included), SNR=I/in, Wien peak λmax=b/T, blackbody exitance σT⁴ and relative Planck spectrum. Quantum efficiency QE≤1 by input limit.">إشعاعية وفوتونات واستجابية وتيار وضوضاء طلقة وSNR وفين وبلانك.</p>
+<div class="card">
+<div class="controls" id="detectorCtl"></div>
+<div class="results" id="detectorOut"></div>
+<div class="warnbox" role="status" id="detectorWarn"></div>
+<canvas class="plot" id="detectorCanvas" width="1100" height="520" role="img" aria-label="طيف بلانك النسبي" data-ar-label="طيف بلانك النسبي للجسم الأسود مقابل الطول الموجي" data-en-label="Relative Planck blackbody spectrum versus wavelength"></canvas>
+<p class="figcap" data-ar="طيف بلانك نسبي (مطبّع لقمة 1) مقابل الطول الموجي عند حرارة الجسم الأسود المدخلة؛ النقطة عند قمة فين." data-en="Relative Planck spectrum (normalised to peak 1) versus wavelength at the entered blackbody temperature; dot at the Wien peak.">طيف بلانك نسبي مقابل الطول الموجي.</p>
+</div>
+</section>
+
+<section id="data">
+<h2 data-ar="٨ — طيف من CSV: ذروة وFWHM" data-en="8 — Spectrum from CSV: peak &amp; FWHM">٨ — طيف من CSV: ذروة وFWHM</h2>
+<p class="lead" data-ar="الصق أو ارفع CSV بعمودين wavelength_nm,value حيث value نفاذية أو انعكاسية بالنسبة المئوية (حتى 500 صف بيانات معلن، 5 نقاط على الأقل): ذروة، وعرض كامل عند نصف القمة FWHM باستيفاء خطي عند مستوى منتصف بين الذروة وأدنى قيمة (خط أساس موسوم؛ تحذير صريح إن لم يُحصر العبوران)، ومساحة شبه منحرف، ومتوسط وانحراف معياري مجتمعي، ومركز ثقل طيفي مرجح بالتكامل شبه المنحرف ∫λv dλ/∫v dλ (تحذير عند قمم متعددة أو ذروة مكررة). تحقق صارم: يُرفض NaN واللانهاية والسالب وفوق 100٪ والمكرر وغير المتزايد طولاً موجياً والصفوف الناقصة أو الزائدة الأعمدة — بلا ابتلاع صفوف. العيّنة للتجربة اصطناعية موسومة وليست قياسات." data-en="Paste or upload a two-column CSV wavelength_nm,value where value is transmittance or reflectance in percent (up to a declared 500 data rows, at least 5 points): peak, full width at half maximum FWHM by linear interpolation at the level midway between peak and minimum (labelled baseline; explicit warning if either crossing is not bracketed), trapezoidal area, mean and population standard deviation, and trapezoidal-integral-weighted spectral centroid ∫λv dλ/∫v dλ (warning on multiple peaks or a repeated peak). Strict validation: NaN, infinity, negatives, values above 100%, duplicate or non-increasing wavelengths, and missing or extra columns are rejected — no rows are silently swallowed. The trial sample is labelled synthetic, not measurements.">تحليل طيف CSV بتحقق صارم؛ العيّنة اصطناعية موسومة.</p>
+<div class="card">
+<label for="csvText" data-ar="بيانات CSV (wavelength_nm,value)" data-en="CSV data (wavelength_nm,value)">بيانات CSV (wavelength_nm,value)</label>
+<textarea id="csvText" rows="8" dir="ltr" aria-invalid="false" aria-describedby="csvWarn" style="width:100%;margin:8px 0;background:rgba(56,225,255,.06);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px;font-family:ui-monospace,monospace"></textarea>
+<div class="btnrow">
+<button type="button" class="act primary" id="csvRun" data-ar="تحليل CSV" data-en="Analyse CSV">تحليل CSV</button>
+<button type="button" class="act" id="csvSample" data-ar="عيّنة اصطناعية موسومة للتجربة" data-en="Labelled synthetic sample">عيّنة اصطناعية موسومة للتجربة</button>
+<input type="file" id="csvFile" accept=".csv,text/csv,text/plain" class="sr">
+<label class="act" for="csvFile" data-ar="رفع ملف CSV" data-en="Upload CSV file">رفع ملف CSV</label>
+</div>
+<div class="results" id="csvOut"></div>
+<div class="warnbox" role="status" id="csvWarn"></div>
+<canvas class="plot" id="csvCanvas" width="1100" height="520" role="img" aria-label="نقاط الطيف وخطه" data-ar-label="نقاط الطيف المدخلة وخط الوصل بينها" data-en-label="Entered spectrum points joined by a line"></canvas>
+<p class="figcap" data-ar="نقاط الطيف المدخلة موصولة بخط؛ النقطة الصفراء عند الذروة." data-en="Entered spectrum points joined by a line; yellow dot at the peak.">نقاط الطيف وخط الوصل.</p>
+<div class="tablewrap" id="csvTable"></div>
+</div>
+</section>
+
+<section id="theory">
+<h2 data-ar="النظرية والمراجع وحدود النموذج" data-en="Theory, references &amp; model limits">النظرية والمراجع وحدود النموذج</h2>
+<div class="card">
+<p class="eq" dir="ltr">n1·sinθi = n2·sinθt · θc = asin(n2/n1) (n1&gt;n2) · θB = atan(n2/n1) · rs=(n1cosθi−n2cosθt)/(n1cosθi+n2cosθt) · rp=(n2cosθi−n1cosθt)/(n2cosθi+n1cosθt) · R=(|rs|²+|rp|²)/2</p>
+<p class="eq" dir="ltr">1/f = 1/do + 1/di · m = −di/do · N = f/D · r_Airy = 1.22λN · θ_Rayleigh = 1.22λ/D · H ≈ f²/(N·c) + f (simplified, c = pixel)</p>
+<p class="eq" dir="ltr">sinθ_min = λ/a · Δy = λL/d · d·sinθ = mλ · R_grating = mN · Δλ = λ/(mN) · I ∝ sinc²(πa sinθ/λ)·cos²(πd sinθ/λ)</p>
+<p class="eq" dir="ltr">zR = πw0²/(M²λ) · w(z) = w0√(1+(z/zR)²) · θ = M²λ/(πw0) · R(z) = z[1+(zR/z)²] · I0 = 2P/(πw²)</p>
+<p class="eq" dir="ltr">NA = √(ncore²−nclad²) · V = 2πa·NA/λ · single-mode V&lt;2.405 · modes ≈ V²/2 (step-index, approx.) · Pout = Pin·10^(−αL/10)</p>
+<p class="eq" dir="ltr">order = 2·nf·d·cosθt/λ · R_qw = ((n0·nsub−nf²)/(n0·nsub+nf²))² (normal, quarter-wave) · Lc ≈ λ²/Δλ · Michelson fringes = 2ΔL/λ</p>
+<p class="eq" dir="ltr">E_ph = hc/λ · R_resp = QE·eλ/(hc) · I = R_resp·P · i_shot = √(2eIB) · λmax = b/T · M = σT⁴ · Bλ ∝ λ⁻⁵/(exp(hc/λkT)−1)</p>
+<ul>
+<li data-ar="حدود الانكسار/فريسنل: وسطا نصف-لانهائيان عديمَا الامتصاص بحد مستوٍ حاد وموجة مستوية؛ مؤشرات ثابتة عند λ المدخل بلا تشتت n(λ) ولا امتصاص (مؤشر مركب) ولا خشونة سطح. عند الانعكاس الكلي R=1 تماماً في هذا النموذج المثالي، والموجة المتضائلة في الوسط الثاني غير محسوبة." data-en="Refraction/Fresnel limits: two lossless semi-infinite media with a sharp planar boundary and plane wave; indices fixed at the entered λ with no dispersion n(λ), absorption (complex index) or surface roughness. Under total internal reflection R=1 exactly in this ideal model; the evanescent wave in medium 2 is not computed.">حدود الانكسار وفريسنل موثقة.</li>
+<li data-ar="حدود العدسة: تقريب محوري لعدسة رقيقة مثالية بلا زيوغ كروية/لونية ولا سمك ولا تشوه؛ قرص Airy وحد رايلي لفتحة دائرية مضيئة بانتظام وبلا حجب مركزي. عمق المجال وفرط البؤري صيغ مبسطة موسومة بدائرة تشوش = حجم البكسل — معيار اختيار، لا حد فيزيائي حاد." data-en="Lens limits: paraxial ideal thin lens with no spherical/chromatic aberration, thickness or distortion; Airy disk and Rayleigh limit assume a uniformly illuminated circular aperture with no central obstruction. Depth of field and hyperfocal distance are labelled simplified formulas with circle of confusion = pixel size — a chosen criterion, not a sharp physical limit.">حدود العدسة موثقة.</li>
+<li data-ar="حدود الحيود/المحززة: فراونهوفر (شاشة بعيدة أو عدسة تركيز) وموجة مستوية متماسكة وفتحات مثالية الحواف؛ مسافة المحززة هي نفس d المدخلة تبسيطاً معلناً. قدرة الفصل mN تفترض إضاءة كل الشقوق N بانتظام وبلا أخطاء دورية؛ كفاءة المحززة وبلازة (blaze) غير مشمولة." data-en="Diffraction/grating limits: Fraunhofer regime (distant screen or focusing lens), coherent plane wave, ideal aperture edges; grating spacing is the same entered d, a declared simplification. Resolving power mN assumes all N grooves uniformly illuminated with no periodic errors; grating efficiency and blaze are not included.">حدود الحيود والمحززة موثقة.</li>
+<li data-ar="حدود الحزمة الغاوسية: نموذج محوري TEM00 بمعامل M² واحد؛ لا قص عند الفتحات ولا انكسار حراري ولا لاخطية. شدة الذروة 2P/(πw²) لملف غاوسي مثالي — الحزم الحقيقية ذات بنية إضافية ذروتها أقل عادة." data-en="Gaussian-beam limits: paraxial TEM00 model with a single M² factor; no aperture clipping, thermal lensing or nonlinearity. Peak intensity 2P/(πw²) assumes an ideal Gaussian profile — real beams with extra structure usually peak lower.">حدود الحزمة الغاوسية موثقة.</li>
+<li data-ar="حدود الليف: خطوة-مؤشر بقلب دائري ومؤشرات ثابتة؛ عدد الأنماط V²/2 تقريبي موسوم للمتعدد الأنماط فقط (عند V&lt;2.405 نمط واحد فعلياً). لا فقد انحناء/وصلات/موصلات ولا تشتت لوني أو نمطي ولا لاخطية؛ التوهين ثابت على الطول." data-en="Fibre limits: step-index, circular core, fixed indices; mode count V²/2 is a labelled approximation for multimode only (V&lt;2.405 is truly single-mode). No bend/splice/connector loss, chromatic or modal dispersion, or nonlinearity; attenuation is constant along the length.">حدود الليف موثقة.</li>
+<li data-ar="حدود الغشاء/التماسك: غشاء واحد متجانس عديم الامتصاص بتماسك كامل وحدود مستوية؛ انعكاسية ربع الموجة موسومة لسقوط عمودي وسمك أمثل تماماً. طول التماسك λ²/Δλ تقدير رتبة-حجم تقريبي موسوم يعتمد على شكل خط المصدر؛ هدب مايكلسون يفترض مرآة مثالية وفرق مسار 2ΔL." data-en="Film/coherence limits: one homogeneous lossless film, fully coherent, planar boundaries; quarter-wave reflectance is labelled for normal incidence at exactly optimal thickness. Coherence length λ²/Δλ is a labelled order-of-magnitude estimate depending on source line shape; Michelson fringes assume an ideal mirror and path difference 2ΔL.">حدود الغشاء والتماسك موثقة.</li>
+<li data-ar="حدود الكاشف/الجسم الأسود: استجابية خطية بلا تشبع، وضوضاء طلقة فقط (لا تيار مظلم ولا جونسون ولا 1/f ولا ضوضاء مضخم)، فـSNR حد أعلى متفائل موسوم. طيف بلانك لجسم أسود مثالي بانبعاثية 1؛ الأجسام الحقيقية انبعاثيتها أقل ومعتمدة على λ." data-en="Detector/blackbody limits: linear responsivity with no saturation, shot noise only (no dark current, Johnson, 1/f or amplifier noise), so SNR is a labelled optimistic upper bound. Planck spectrum is an ideal blackbody with emissivity 1; real bodies emit less with λ-dependent emissivity.">حدود الكاشف والجسم الأسود موثقة.</li>
+<li data-ar="حدود CSV: FWHM باستيفاء خطي بين نقاط مدخلة عند مستوى منتصف الذروة–الأدنى؛ قمم متعددة أو خط أساس مائل يجعلان الرقم وصفياً لا فيزيائياً دقيقاً — افحص الرسم. العيّنة الاصطناعية للتجربة فقط." data-en="CSV limits: FWHM by linear interpolation between entered points at the peak–minimum midway level; multiple peaks or a sloped baseline make the number descriptive, not physically exact — inspect the plot. The synthetic sample is for trial only.">حدود CSV موثقة.</li>
+</ul>
+<p data-ar="المراجع: Hecht, Optics؛ Saleh &amp; Teich, Fundamentals of Photonics؛ Born &amp; Wolf, Principles of Optics؛ Siegman, Lasers؛ Keiser, Optical Fiber Communications. التفاصيل في docs/REFERENCES.md بالمستودع." data-en="References: Hecht, Optics; Saleh &amp; Teich, Fundamentals of Photonics; Born &amp; Wolf, Principles of Optics; Siegman, Lasers; Keiser, Optical Fiber Communications. Details in docs/REFERENCES.md in the repository.">المراجع في docs/REFERENCES.md.</p>
+</div>
+</section>
+
+<footer>
+<div class="card">
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 22</p>
+<p><a href="https://murtaza-omr.github.io/lab-optics-photonics/" data-ar="المعاينة الحية" data-en="Live preview">المعاينة الحية</a> · <a href="https://github.com/Murtaza-omr/lab-optics-photonics" data-ar="المستودع" data-en="Repository">المستودع</a> · <a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> · <a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a></p>
+<p><span data-ar="للتواصل:" data-en="Contact:">للتواصل:</span> <a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> · <a href="tel:+17633422732" dir="ltr">+17633422732</a> · <a href="tel:+447576061496" dir="ltr">+447576061496</a></p>
+</div>
+</footer>
+</div>
+
+<button type="button" id="sabBtn" aria-label="صابونة AI" aria-expanded="false" aria-controls="sabPanel"><span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span></button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button type="button" id="sabClose" aria-label="إغلاق">×</button></div>
+<div id="sabMsgs" aria-live="polite"></div>
+<div id="sabQuick"></div>
+<form id="sabForm"><input id="sabInput" type="text" autocomplete="off" maxlength="500" dir="auto" aria-label="سؤالك"><button type="submit" class="act primary" id="sabSend" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+const C0=299792458, ECH=1.602176634e-19, HPL=6.62607015e-34, KB=1.380649e-23, SIG=5.670374419e-8, WIEN=2.897771955e6;
+const T={
+ ar:{invalid:"قيمة خارج الحدود أو غير رقمية صُححت إلى الحد المسموح أو القيمة الافتراضية",thinking:"صابونة تفكر…",unavail:"خدمة صابونة العامة غير متاحة الآن — أسئلة المختبر وبياناتك الحية أجيب عنها محلياً، جرّب سؤالاً عن الانكسار عندك أو NA الليف أو SNR الكاشف.",
+ hello:"أهلاً! أنا صابونة AI. اسألني عن بياناتك الحية في المختبر: الانكسار وفريسنل، العدسة وقرص Airy، الهدب وقدرة الفصل، مدى رايلي، NA الليف ورقم V، طول التماسك، استجابية الكاشف وSNR، أو ذروة طيف CSV وFWHM.",
+ q1:"كم زاوية الانكسار وانعكاسية فريسنل عندي؟",q2:"كم NA ورقم V في الليف عندي؟",q3:"كم استجابية الكاشف وSNR عندي؟",q4:"كيف أستخدم المختبر؟",
+ tir:"انعكاس كلي داخلي: زاوية السقوط فوق الزاوية الحرجة — لا شعاع منكسر منتشر، والانعكاسية 100٪ في هذا النموذج المثالي عديم الامتصاص.",
+ grazing:"زاوية سقوط شبه مماسية (>85°): الانعكاسية تقترب من 100٪ لأي وسطين تقريباً.",
+ brewNear:"قريب من زاوية بروستر: Rp≈0 والشعاع المنعكس مستقطب s تقريباً بالكامل.",
+ sameN:"n1=n2: لا انكسار ولا انعكاس عند الحد في هذا النموذج.",
+ virtual:"صورة افتراضية: do<f فبعد الصورة سالب — الصورة على جهة الجسم ولا تُلتقط على شاشة.",
+ atFocal:"الجسم عند البؤرة تماماً (do=f): الصورة عند اللانهاية في نموذج العدسة الرقيقة.",
+ airyBig:"قطر قرص Airy أكبر من ضعف حجم البكسل: الحيود يحد الحدة (معيار مبسط موسوم).",
+ airySmall:"قطر قرص Airy أصغر من البكسل: البكسل يحد الحدة لا الحيود عند هذه الفتحة.",
+ fnumLow:"عدد بؤري منخفض جداً (<1): عدسة سريعة متطرفة، تقريب العدسة الرقيقة المحوري يضعف.",
+ orderBad:"mλ>d: لا رتبة محززة منتشرة بهذه الرتبة — خفّض m أو كبّر مسافة المحززة d.",
+ slitWide:"عرض الشق a ≥ المسافة d: الشقان يتداخلان هندسياً — راجع a وd.",
+ noMin:"λ>a: لا حد أدنى أول لحيود الشق ضمن نصف الكرة الأمامي.",
+ orderZero:"الرتبة m=0: قدرة فصل المحززة صفر (رتبة الصفر لا تفرّق الأطوال الموجية).",
+ laserWarn:"تنبيه سلامة عام: قدرة الليزر ≥5 mW خطرة على العين — لا تنظر في الحزمة ولا انعكاساتها؛ وحتى القدرات الأقل من ذلك قد تضر العين، فلا تُعد آمنة (تنبيه عام، ليس تصنيف سلامة).",
+ farField:"z أبعد بكثير من مدى رايلي: الحزمة في المجال البعيد وتتسع خطياً تقريباً بزاوية التباعد.",
+ noGuide:"ncore ≤ nclad: لا توجيه بالانعكاس الكلي في الليف — NA غير معرّفة، راجع المؤشرين.",
+ multiMode:"V≥2.405: ليف متعدد الأنماط؛ عدد الأنماط V²/2 تقريبي موسوم لخطوة-المؤشر.",
+ nearCut:"V قريب من حد القطع 2.405: تغيّر صغير في λ أو a ينقل الليف بين أحادي ومتعدد الأنماط.",
+ lossHigh:"خسارة كلية مرتفعة (>30 dB): قدرة الخرج أقل من جزء بالألف من الدخل.",
+ filmTir:"انعكاس كلي عند حد وسط السقوط/الغشاء: لا يدخل الضوء الغشاء، الانعكاسية 100٪.",
+ cohShort:"فرق مسار مايكلسون 2ΔL يتجاوز طول التماسك التقريبي: وضوح الهدب ينهار عملياً.",
+ dlamWide:"Δλ قريب من λ: صيغة طول التماسك λ²/Δλ تقدير رتبة-حجم خشن جداً هنا.",
+ filmWorse:"انعكاسية الغشاء أعلى من الركيزة العارية عند هذه الزاوية/السمك — الغشاء لا يعمل كمضاد انعكاس هنا.",
+ snrLow:"SNR منخفض (<10) بضوضاء الطلقة فقط — الواقع أسوأ مع التيار المظلم والحرارية غير المشمولة.",
+ qeZero:"QE=0 أو القدرة صفر: لا تيار ضوئي ولا SNR معرّفة.",
+ dofNA:"عمق المجال غير معرّف عند do≤f (صورة افتراضية أو عند اللانهاية) — يُعرض — بدل قيمة سالبة.",
+ naBig:"NA≥1: زاوية القبول في الهواء غير معرّفة بمعادلة asin(NA) — مقصوصة وموسومة عند 90° (نصف كرة كامل) كحد، لا زاوية قبول حقيقية.",
+ fringeApprox:"λ/d كبير (أو d≤λ): Δy=λL/d تقريب زاوية صغيرة موسوم يضعف هنا — الموضع الدقيق يستخدم tan(asin(λ/d)).",
+ fracOrder:"رتبة المحززة m وعدد الشقوق N يجب أن يكونا عددين صحيحين — القيمة الكسرية قُرّبت لأقرب صحيح للحساب وموسومة غير صالحة.",
+ aliasWarn:"تحذير تعرّج رسم الحيود: خطوة عيّنات الرسم أكبر من نصف تباعد الهدب رغم العيّنات التكيفية — الهدب الدقيقة قد لا تظهر بأمانة.",
+ filmAliasWarn:"تحذير تعرّج رسم الغشاء: خطوة عيّنات الرسم أكبر من ربع دورة التداخل رغم العيّنات التكيفية — الهدب الدقيقة قد لا تظهر بأمانة.",
+ gaussParaxial:"تحذير نموذج محوري: تباعد الحزمة ≥~0.3 rad أو w0≲λ — نموذج الحزمة الغاوسية المحوري غير صالح هنا، والأرقام وصفية فقط.",
+ csvMulti:"قمم متعددة في الطيف: FWHM حول أعلى ذروة رقم وصفي فقط — افحص الرسم.",
+ csvDupPeak:"ذروة مكررة: القيمة القصوى تظهر أكثر من مرة — موضع الذروة وFWHM غير وحيدين.",
+ csvSynth:"هذه عيّنة اصطناعية موسومة للتجربة فقط — ليست قياسات حقيقية.",
+ csvOk:"حُلّل طيف CSV بنجاح: ذروة وFWHM باستيفاء خطي ومساحة شبه منحرف.",
+ csvStale:"عدّلتَ بيانات CSV بعد التحليل — النتيجة المعروضة قديمة، أعد التحليل.",
+ fwhmOpen:"FWHM غير محصور: مستوى نصف القمة لا يعبر الطيف من الجهتين ضمن البيانات — وسّع مجال الطول الموجي."},
+ en:{invalid:"Out-of-range or non-numeric value corrected to the allowed limit or the default value",thinking:"Sabouna is thinking…",unavail:"Sabouna's general service is unavailable right now — lab and live-data questions are answered locally; try asking about your refraction, fibre NA or detector SNR.",
+ hello:"Hi! I am Sabouna AI. Ask me about your live lab data: refraction and Fresnel, lens and Airy disk, fringes and resolving power, Rayleigh range, fibre NA and V-number, coherence length, detector responsivity and SNR, or spectrum CSV peak and FWHM.",
+ q1:"What are my refraction angle and Fresnel reflectance?",q2:"What are my fibre NA and V-number?",q3:"What are my detector responsivity and SNR?",q4:"How do I use this lab?",
+ tir:"Total internal reflection: incidence above the critical angle — no propagating refracted ray, reflectance 100% in this ideal lossless model.",
+ grazing:"Near-grazing incidence (>85°): reflectance approaches 100% for almost any pair of media.",
+ brewNear:"Near the Brewster angle: Rp≈0 and the reflected beam is almost purely s-polarised.",
+ sameN:"n1=n2: no refraction and no reflection at the boundary in this model.",
+ virtual:"Virtual image: do<f so image distance is negative — image is on the object side and cannot be caught on a screen.",
+ atFocal:"Object exactly at the focal point (do=f): image at infinity in the thin-lens model.",
+ airyBig:"Airy-disk diameter exceeds twice the pixel size: diffraction limits sharpness (labelled simplified criterion).",
+ airySmall:"Airy-disk diameter is smaller than the pixel: the pixel, not diffraction, limits sharpness at this aperture.",
+ fnumLow:"Very low f-number (<1): extreme fast lens; the paraxial thin-lens approximation weakens.",
+ orderBad:"mλ>d: no propagating grating order at this order — reduce m or increase grating spacing d.",
+ slitWide:"Slit width a ≥ separation d: the two slits overlap geometrically — check a and d.",
+ noMin:"λ>a: no first single-slit minimum within the forward hemisphere.",
+ orderZero:"Order m=0: grating resolving power is zero (zero order does not disperse wavelengths).",
+ laserWarn:"General safety caution: laser power ≥5 mW is an eye hazard — never view the beam or its reflections; even lower powers can injure the eye and must not be treated as safe (general caution, not a safety classification).",
+ farField:"z is far beyond the Rayleigh range: far field, beam expands almost linearly at the divergence angle.",
+ noGuide:"ncore ≤ nclad: no total-internal-reflection guiding in the fibre — NA undefined, check the indices.",
+ multiMode:"V≥2.405: multimode fibre; mode count V²/2 is a labelled step-index approximation.",
+ nearCut:"V is near the 2.405 cutoff: a small change in λ or a switches the fibre between single- and multi-mode.",
+ lossHigh:"Total loss is high (>30 dB): output power is below one thousandth of the input.",
+ filmTir:"Total internal reflection at the incident-medium/film boundary: light never enters the film, reflectance 100%.",
+ cohShort:"Michelson path difference 2ΔL exceeds the approximate coherence length: fringe visibility collapses in practice.",
+ dlamWide:"Δλ is comparable to λ: coherence-length formula λ²/Δλ is only a very rough order-of-magnitude here.",
+ filmWorse:"Film reflectance exceeds the bare substrate at this angle/thickness — the film is not acting as an antireflection coating here.",
+ snrLow:"SNR is low (<10) with shot noise only — reality is worse with dark and thermal noise, not included.",
+ qeZero:"QE=0 or zero power: no photocurrent and SNR undefined.",
+ dofNA:"Depth of field is undefined for do≤f (virtual image or image at infinity) — shown as — instead of a negative value.",
+ naBig:"NA≥1: acceptance angle in air is undefined from asin(NA) — clipped and labelled at 90° (full hemisphere) as a limit, not a real acceptance angle.",
+ fringeApprox:"λ/d is large (or d≤λ): Δy=λL/d is a labelled small-angle approximation that weakens here — exact position uses tan(asin(λ/d)).",
+ fracOrder:"Grating order m and groove count N must be integers — the fractional value was rounded to the nearest integer for calculation and marked invalid.",
+ aliasWarn:"Diffraction-plot aliasing warning: plot sample step exceeds half the fringe spacing despite adaptive sampling — fine fringes may not render faithfully.",
+ filmAliasWarn:"Thin-film plot aliasing warning: plot sample step exceeds a quarter of the interference period despite adaptive sampling — fine fringes may not render faithfully.",
+ gaussParaxial:"Paraxial-model warning: beam divergence ≥~0.3 rad or w0≲λ — the paraxial Gaussian model is not valid here; numbers are descriptive only.",
+ csvMulti:"Multiple peaks in the spectrum: FWHM around the highest peak is descriptive only — inspect the plot.",
+ csvDupPeak:"Repeated peak: the maximum value occurs more than once — peak position and FWHM are not unique.",
+ csvSynth:"This is a labelled synthetic sample for trial only — not real measurements.",
+ csvOk:"Spectrum CSV analysed: peak, FWHM by linear interpolation, and trapezoidal area.",
+ csvStale:"You edited the CSV data after analysis — shown result is stale, re-analyse.",
+ fwhmOpen:"FWHM not bracketed: the half-maximum level does not cross the spectrum on both sides within the data — widen the wavelength range."}
+};
+const CTL={
+ refraction:[["n1","مؤشر انكسار وسط السقوط n1","Incident medium index n1","—",1,1,2.5,0.01],
+  ["n2","مؤشر انكسار وسط الانكسار n2","Refracting medium index n2","—",1.5,1,2.5,0.01],
+  ["theta_i","زاوية السقوط θi","Incidence angle θi","°",30,0,89.9,0.5],
+  ["lam_r","طول موجي λ","Wavelength λ","nm",550,100,10000,5]],
+ lens:[["f_mm","بعد بؤري f","Focal length f","mm",50,1,2000,1],
+  ["do_mm","بعد جسم do","Object distance do","mm",200,1,100000,5],
+  ["dap_mm","قطر فتحة D","Aperture diameter D","mm",25,0.1,500,0.5],
+  ["lam_l","طول موجي λ","Wavelength λ","nm",550,100,10000,5],
+  ["pix_um","حجم بكسل (دائرة تشوش)","Pixel size (circle of confusion)","µm",3.45,0.5,50,0.05]],
+ diffraction:[["lam_d","طول موجي λ","Wavelength λ","nm",632.8,100,10000,0.1],
+  ["slit_a","عرض شق a","Slit width a","mm",0.05,0.001,5,0.005],
+  ["sep_d","مسافة شقين/محززة d","Slit/grating spacing d","mm",0.25,0.001,10,0.005],
+  ["grooves","عدد شقوق محززة N","Grating grooves N","—",5000,1,200000,100],
+  ["order_m","رتبة محززة m","Grating order m","—",1,0,100,1],
+  ["screen_l","مسافة شاشة L","Screen distance L","m",1,0.01,100,0.05]],
+ gaussian:[["lam_g","طول موجي λ","Wavelength λ","nm",1064,100,20000,1],
+  ["w0_mm","نصف قطر خصر w0","Waist radius w0","mm",0.5,0.001,50,0.01],
+  ["z_mm","مسافة من الخصر z","Distance from waist z","mm",100,0,100000,5],
+  ["m2","معامل جودة M²","Beam quality M²","×",1.2,1,20,0.05],
+  ["p_g","قدرة حزمة P","Beam power P","W",5,0,1000,0.1]],
+ fibre:[["ncore","مؤشر قلب ncore","Core index ncore","—",1.468,1,2,0.001],
+  ["nclad","مؤشر كسوة nclad","Cladding index nclad","—",1.4635,1,2,0.001],
+  ["core_a","نصف قطر قلب a","Core radius a","µm",4.1,0.5,500,0.1],
+  ["lam_f","طول موجي λ","Wavelength λ","nm",1310,100,10000,5],
+  ["len_f","طول ليف L","Fibre length L","km",10,0,10000,0.5],
+  ["atten","توهين α","Attenuation α","dB/km",0.35,0,100,0.01],
+  ["pin_f","قدرة دخل Pin","Input power Pin","mW",1,0,10000,0.1]],
+ film:[["n0_f","مؤشر وسط سقوط n0","Incident medium n0","—",1,1,2,0.01],
+  ["nfilm","مؤشر غشاء nf","Film index nf","—",1.38,1,2.5,0.01],
+  ["nsub","مؤشر ركيزة nsub","Substrate index nsub","—",1.52,1,2.5,0.01],
+  ["thick_nm","سمك غشاء d","Film thickness d","nm",100,0,10000,5],
+  ["lam_film","طول موجي λ","Wavelength λ","nm",550,100,10000,5],
+  ["ang_film","زاوية سقوط","Incidence angle","°",0,0,89.9,0.5],
+  ["dlam_nm","عرض خط مصدر Δλ","Source linewidth Δλ","nm",10,0.001,1000,0.5],
+  ["mirror_um","إزاحة مرآة مايكلسون ΔL","Michelson mirror displacement ΔL","µm",5,0,100000,0.5]],
+ detector:[["p_det","قدرة ضوئية P","Optical power P","mW",10,0,100000,0.5],
+  ["area_det","مساحة كاشف A","Detector area A","cm²",1,0.001,10000,0.1],
+  ["lam_det","طول موجي λ","Wavelength λ","nm",850,100,20000,5],
+  ["qe","كفاءة كمومية QE (≤1)","Quantum efficiency QE (≤1)","×",0.8,0,1,0.01],
+  ["bw_mhz","عرض نطاق B","Bandwidth B","MHz",10,0.001,100000,0.5],
+  ["tbb","حرارة جسم أسود T","Blackbody temperature T","K",5800,100,20000,50]]
+};
+let R={},csvRes=null,csvSynthetic=false,csvResultSynthetic=false,csvDirty=false,csvSampleText=null,csvAnalysedText=null,csvError=null,csvErrorKind=null;
+function fmt(x,d){if(x===null||x===undefined||!isFinite(x))return "—";if(x!==0&&(Math.abs(x)>=1e6||Math.abs(x)<0.01))return x.toExponential(3);return x.toFixed(d===undefined?2:d);}
+function buildCtl(key,host){host.innerHTML=CTL[key].map(c=>'<label class="ctl"><span data-ar="'+c[1]+'" data-en="'+c[2]+'">'+c[1]+'</span><span class="row"><input type="number" id="in_'+c[0]+'" value="'+c[4]+'" min="'+c[5]+'" max="'+c[6]+'" step="'+c[7]+'" inputmode="decimal" aria-label="'+c[2]+" ("+c[3]+')" aria-describedby="'+key+'Warn" data-ar-label="'+c[1]+" ("+c[3]+')" data-en-label="'+c[2]+" ("+c[3]+')"><span class="unit">'+c[3]+'</span></span></label>').join("");
+ CTL[key].forEach(c=>{$("in_"+c[0]).addEventListener("input",compute);});}
+function val(id){const c=Object.values(CTL).flat().find(x=>x[0]===id);let v=parseFloat($("in_"+id).value);const bad0=!isFinite(v)||v<c[5]||v>c[6];$("in_"+id).setAttribute("aria-invalid",bad0?"true":"false");
+ if(!isFinite(v))return{v:c[4],bad:true};if(v<c[5])return{v:c[5],bad:true};if(v>c[6])return{v:c[6],bad:true};return{v:v,bad:false};}
+function table(rows){return '<div class="tablewrap"><table><tbody>'+rows.map(r=>'<tr><th scope="row" data-ar="'+r[0]+'" data-en="'+r[1]+'">'+(lang==="ar"?r[0]:r[1])+'</th><td class="v">'+r[2]+'</td></tr>').join("")+"</tbody></table></div>";}
+function warns(host,list){const h=list.map(w=>'<div class="warn '+(w[1]||"")+'">'+w[0]+"</div>").join("");if(host._h!==h){host._h=h;host.innerHTML=h;}}
+function logEv(ar,en){const li=document.createElement("li");li.dataset.ar=ar;li.dataset.en=en;li.dataset.time=new Date().toLocaleTimeString();li.innerHTML="<b>"+li.dataset.time+"</b> "+(lang==="ar"?ar:en);const ul=$("eventLog");ul.prepend(li);while(ul.children.length>12)ul.lastChild.remove();}
+function plot(id,series,xmin,xmax,ymin,ymax,xlab,ylab,point,hline,legend,points,samples){
+ const cv=$(id),ctx=cv.getContext("2d");
+ const cssW=cv.clientWidth||1100,cssH=Math.max(220,Math.round(cssW*0.47)),dpr=Math.min(window.devicePixelRatio||1,2);
+ if(cv.width!==Math.round(cssW*dpr)||cv.height!==Math.round(cssH*dpr)){cv.width=Math.round(cssW*dpr);cv.height=Math.round(cssH*dpr);}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const W=cssW,H=cssH;ctx.clearRect(0,0,W,H);
+ if(!(xmax>xmin))xmax=xmin+1;if(!(ymax>ymin))ymax=ymin+1;
+ const L=56,Rm=14,Tp=26,B=44;
+ ctx.strokeStyle="rgba(56,225,255,.35)";ctx.fillStyle="#9db8d8";ctx.font="12px system-ui";
+ ctx.beginPath();ctx.moveTo(L,Tp);ctx.lineTo(L,H-B);ctx.lineTo(W-Rm,H-B);ctx.stroke();
+ ctx.textAlign="center";ctx.fillText(xlab,W/2,H-10);ctx.textAlign="left";
+ ctx.save();ctx.translate(15,H/2);ctx.rotate(-Math.PI/2);ctx.fillText(ylab,-50,0);ctx.restore();
+ const X=x=>L+(x-xmin)/(xmax-xmin)*(W-L-Rm),Y=y=>H-B-(y-ymin)/(ymax-ymin)*(H-B-Tp);
+ const dec=r=>r>=100?0:r>=10?1:r>=1?2:r>=0.1?3:4;
+ ctx.font="11px system-ui";
+ for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;
+  ctx.textAlign=i===0?"left":i===4?"right":"center";
+  ctx.fillText(fmt(xv,dec(xmax-xmin)),i===0?L:i===4?W-Rm:X(xv),H-B+16);
+  ctx.textAlign="left";ctx.fillText(fmt(yv,dec(ymax-ymin)),4,Y(yv)+4);}
+ if(hline!==undefined&&hline!==null&&hline>=ymin&&hline<=ymax){ctx.strokeStyle="#ffd166";ctx.setLineDash([8,6]);ctx.beginPath();ctx.moveTo(X(xmin),Y(hline));ctx.lineTo(X(xmax),Y(hline));ctx.stroke();ctx.setLineDash([]);}
+ series.forEach(s=>{ctx.strokeStyle=s.c;ctx.lineWidth=2.5;ctx.beginPath();let started=false;
+  const xsArr=Array.isArray(samples)?samples:null,NS=xsArr?xsArr.length-1:(samples||240);
+  for(let i=0;i<=NS;i++){const x=xsArr?xsArr[i]:xmin+(xmax-xmin)*i/NS;const y=s.f(x);
+   if(!isFinite(y)||y<ymin||y>ymax){started=false;continue;}
+   const px=X(x),py=Y(y);if(!started){ctx.moveTo(px,py);started=true;}else ctx.lineTo(px,py);}ctx.stroke();});
+ if(points)points.forEach(p=>{if(p[0]<xmin||p[0]>xmax||p[1]<ymin||p[1]>ymax)return;ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),4.5,0,6.283);ctx.fill();});
+ if(legend){ctx.font="12px system-ui";legend.forEach((L2,k)=>{ctx.fillStyle=L2[1];ctx.fillText(L2[0],L+10,Tp+6+k*17);});}
+ if(point&&point[0]>=xmin&&point[0]<=xmax&&point[1]>=ymin&&point[1]<=ymax){ctx.fillStyle="#ffd166";ctx.beginPath();ctx.arc(X(point[0]),Y(point[1]),6,0,6.283);ctx.fill();}
+}
+const D2R=Math.PI/180,R2D=180/Math.PI;
+function filmSampling(i,film){
+ const ratio=i.thick_nm/i.lam_film,xMax=Math.max(1,ratio*1.1,ratio+0.05);
+ if(!film||film.tir||film.thetaF===null||film.thetaF===undefined)
+  return{ratio:ratio,xMax:xMax,period:null,samples:240,step:xMax/240,alias:false};
+ const cosT=Math.cos(film.thetaF*D2R);
+ if(!(cosT>0)||!(i.nfilm>0))return{ratio:ratio,xMax:xMax,period:null,samples:240,step:xMax/240,alias:false};
+ const period=1/(2*i.nfilm*cosT);
+ const samples=Math.min(6000,Math.max(240,Math.ceil(xMax/(period/4)-1e-9)));
+ const step=xMax/samples;
+ return{ratio:ratio,xMax:xMax,period:period,samples:samples,step:step,alias:step>period/4*(1+1e-9)};
+}
+function lensSamples(f,doMm,doMax){
+ const xs=[];
+ for(let k=0;k<=240;k++)xs.push(doMax*k/240);
+ xs.push(f,doMm);
+ for(let k=0;k<=64;k++){
+  const offF=f*Math.pow(10,-k/8),offDo=doMm*Math.pow(10,-k/8);
+  xs.push(f-offF,f+offF,doMm-offDo,doMm+offDo);}
+ for(let k=0;k<=32;k++){
+  const t=Math.pow(10,-k/8);
+  xs.push(f+(doMm-f)*t,doMm+(f-doMm)*t);}
+ return xs.filter(x=>isFinite(x)&&x>=0&&x<=doMax).sort((a,b)=>a-b)
+  .filter((x,idx,arr)=>idx===0||x!==arr[idx-1]);
+}
+function fresnel(n1,n2,thetaDeg){
+ const ti=thetaDeg*D2R,sinT=n1*Math.sin(ti)/n2;
+ if(sinT>1)return{tir:true,thetaT:null,Rs:1,Rp:1,R:1};
+ const tt=Math.asin(sinT),ci=Math.cos(ti),ct=Math.cos(tt);
+ const rs=(n1*ci-n2*ct)/(n1*ci+n2*ct),rp=(n2*ci-n1*ct)/(n2*ci+n1*ct);
+ return{tir:false,thetaT:tt*R2D,Rs:rs*rs,Rp:rp*rp,R:(rs*rs+rp*rp)/2};
+}
+function cplx(re,im){return[re,im];}
+function cmul(a,b){return[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]];}
+function cdiv(a,b){const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];}
+function cadd(a,b){return[a[0]+b[0],a[1]+b[1]];}
+function cosFromSin(s){const v=1-s*s;return v>=0?cplx(Math.sqrt(v),0):cplx(0,Math.sqrt(-v));}
+function filmR(n0,nf,ns,dNm,lamNm,thetaDeg){
+ const ti=thetaDeg*D2R,sinF=n0*Math.sin(ti)/nf;
+ if(sinF>1)return{tir:true,Rs:1,Rp:1,R:1,thetaF:null};
+ const cos0=cplx(Math.cos(ti),0),cosF=cosFromSin(sinF),cosS=cosFromSin(nf*sinF/ns);
+ const beta=2*Math.PI*nf*dNm*cosF[0]/lamNm;
+ const e2ib=cplx(Math.cos(2*beta),Math.sin(2*beta));
+ function layer(na,ca,nb,cb,pol){
+  if(pol==="s")return cdiv(cplx(na*ca[0]-nb*cb[0],na*ca[1]-nb*cb[1]),cplx(na*ca[0]+nb*cb[0],na*ca[1]+nb*cb[1]));
+  return cdiv(cplx(nb*ca[0]-na*cb[0],nb*ca[1]-na*cb[1]),cplx(nb*ca[0]+na*cb[0],nb*ca[1]+na*cb[1]));}
+ function total(pol){
+  const r01=layer(n0,cos0,nf,cosF,pol),r12=layer(nf,cosF,ns,cosS,pol);
+  const num=cadd(r01,cmul(r12,e2ib)),den=cadd(cplx(1,0),cmul(cmul(r01,r12),e2ib));
+  const r=cdiv(num,den);return r[0]*r[0]+r[1]*r[1];}
+ const Rs=total("s"),Rp=total("p");
+ return{tir:false,Rs:Rs,Rp:Rp,R:(Rs+Rp)/2,thetaF:Math.asin(sinF)*R2D};
+}
+function planckRel(lamNm,T,peakVal){
+ const lam=lamNm*1e-9,x=HPL*C0/(lam*KB*T);
+ if(x>700)return 0;
+ return Math.pow(lam,-5)/(Math.exp(x)-1)/peakVal;
+}
+function compute(){
+ const bad=[];const g=id=>{const r=val(id);if(r.bad)bad.push(id);return r.v;};
+ const i={};Object.values(CTL).flat().forEach(c=>i[c[0]]=g(c[0]));
+ const fracGrooves=!Number.isInteger(i.grooves),fracOrder=!Number.isInteger(i.order_m);
+ i.grooves=Math.round(i.grooves);i.order_m=Math.round(i.order_m);
+ $("in_grooves").setAttribute("aria-invalid",fracGrooves||bad.includes("grooves")?"true":"false");
+ $("in_order_m").setAttribute("aria-invalid",fracOrder||bad.includes("order_m")?"true":"false");
+ // 1 refraction / Fresnel
+ const fr=fresnel(i.n1,i.n2,i.theta_i);
+ const thetaC=i.n1>i.n2?Math.asin(i.n2/i.n1)*R2D:null;
+ const brewster=Math.atan(i.n2/i.n1)*R2D;
+ const vPhase=C0/i.n2, lamMed=i.lam_r/i.n2, rNormal=Math.pow((i.n1-i.n2)/(i.n1+i.n2),2);
+ // 2 thin lens
+ const di=Math.abs(i.do_mm-i.f_mm)<1e-9?null:i.f_mm*i.do_mm/(i.do_mm-i.f_mm);
+ const mag=di===null?null:-di/i.do_mm;
+ const powerD=1000/i.f_mm, fnum=i.f_mm/i.dap_mm;
+ const airyR=1.22*(i.lam_l/1000)*fnum, airyD=2*airyR;
+ const rayleighArcsec=1.22*(i.lam_l*1e-9)/(i.dap_mm*1e-3)*206264.806;
+ const cocMm=i.pix_um/1000;
+ const hyper=i.f_mm+i.f_mm*i.f_mm/(fnum*cocMm);
+ const dofDefined=i.do_mm>i.f_mm;
+ const dofNear=dofDefined?i.do_mm*(hyper-i.f_mm)/(hyper+i.do_mm-2*i.f_mm):null;
+ const dofFar=!dofDefined?null:(i.do_mm>=hyper?null:i.do_mm*(hyper-i.f_mm)/(hyper-i.do_mm));
+ const dof=(!dofDefined||dofFar===null)?null:dofFar-dofNear;
+ // 3 diffraction / grating
+ const lamMm=i.lam_d*1e-6;
+ const firstMin=i.lam_d<i.slit_a*1e6?Math.asin(lamMm/i.slit_a)*R2D:null;
+ const firstMinPos=firstMin===null?null:i.screen_l*Math.tan(firstMin*D2R)*1000;
+ const fringe=i.lam_d*1e-6*i.screen_l*1000/i.sep_d;
+ const sinG=i.order_m*i.lam_d/(i.sep_d*1e6);
+ const gratingAng=sinG<=1?Math.asin(sinG)*R2D:null;
+ const resolving=gratingAng===null?null:i.order_m*i.grooves;
+ const dLam=(resolving!==null&&resolving>0)?i.lam_d/resolving:null;
+ const maxOrder=Math.floor(i.sep_d*1e6/i.lam_d);
+ // 4 Gaussian beam
+ const lamGMm=i.lam_g*1e-6;
+ const zR=Math.PI*i.w0_mm*i.w0_mm/(i.m2*lamGMm);
+ const wz=i.w0_mm*Math.sqrt(1+Math.pow(i.z_mm/zR,2));
+ const diverg=i.m2*lamGMm/(Math.PI*i.w0_mm)*1000;
+ const rCurv=i.z_mm===0?null:i.z_mm*(1+Math.pow(zR/i.z_mm,2));
+ const peakI=2*i.p_g/(Math.PI*Math.pow(wz/10,2));
+ const peakIW=i.w0_mm>0?2*i.p_g/(Math.PI*Math.pow(i.w0_mm/10,2)):null;
+ const gouy=Math.atan(i.z_mm/zR)*R2D;
+ // 5 fibre
+ const guiding=i.ncore>i.nclad;
+ const na=guiding?Math.sqrt(i.ncore*i.ncore-i.nclad*i.nclad):null;
+ const acceptClipped=na!==null&&na>=1;
+ const accept=na===null?null:(acceptClipped?90:Math.asin(na)*R2D);
+ const vNum=na===null?null:2*Math.PI*i.core_a*na/(i.lam_f/1000);
+ const modes=vNum===null?null:(vNum<2.405?1:vNum*vNum/2);
+ const cutoff=na===null?null:2*Math.PI*i.core_a*na/2.405*1000;
+ const lossDb=i.atten*i.len_f;
+ const pOut=i.pin_f*Math.pow(10,-lossDb/10);
+ const pinDbm=i.pin_f>0?10*Math.log10(i.pin_f):null;
+ const poutDbm=pOut>0?10*Math.log10(pOut):null;
+ // 6 thin film / coherence
+ const film=filmR(i.n0_f,i.nfilm,i.nsub,i.thick_nm,i.lam_film,i.ang_film);
+ const bare=fresnel(i.n0_f,i.nsub,i.ang_film);
+ const orderFilm=film.thetaF===null?null:2*i.nfilm*i.thick_nm*Math.cos(film.thetaF*D2R)/i.lam_film;
+ const qwThick=i.lam_film/(4*i.nfilm);
+ const rQw=Math.pow((i.n0_f*i.nsub-i.nfilm*i.nfilm)/(i.n0_f*i.nsub+i.nfilm*i.nfilm),2);
+ const cohMm=i.lam_film*i.lam_film/i.dlam_nm/1e6;
+ const cohFs=cohMm*1e-3/C0*1e15;
+ const michFringes=2*i.mirror_um*1000/i.lam_film;
+ const pathDiffMm=2*i.mirror_um/1000;
+ // 7 radiometry / detector
+ const pW=i.p_det/1000;
+ const irradiance=pW/(i.area_det*1e-4);
+ const ephEv=1239.84193/i.lam_det, ephJ=ECH*ephEv;
+ const flux=ephJ>0?pW/ephJ:0;
+ const resp=i.qe*i.lam_det/1239.84193;
+ const iPhoto=resp*pW;
+ const shot=Math.sqrt(2*ECH*iPhoto*i.bw_mhz*1e6);
+ const snr=(iPhoto>0&&shot>0)?iPhoto/shot:null;
+ const snrDb=snr===null?null:20*Math.log10(snr);
+ const nepRaw=(resp>0&&iPhoto>0&&shot>0)?shot/resp:null;
+ const nep=(nepRaw!==null&&isFinite(nepRaw)&&nepRaw>0)?nepRaw:null;
+ const nepSpectral=nep===null?null:nep/Math.sqrt(i.bw_mhz*1e6);
+ const wienNm=WIEN/i.tbb, sigmaT4=SIG*Math.pow(i.tbb,4);
+ const invalidReasons=[];
+ if(bad.length)invalidReasons.push("clamped_or_defaulted_inputs");
+ if(fracGrooves||fracOrder)invalidReasons.push("fractional_order_or_grooves");
+ if(!guiding)invalidReasons.push("fibre_not_guiding");
+ if(acceptClipped)invalidReasons.push("na_ge_1_acceptance_clipped");
+ if(gratingAng===null)invalidReasons.push("grating_order_nonpropagating");
+ if(i.order_m===0)invalidReasons.push("order_zero");
+ if(i.slit_a>=i.sep_d)invalidReasons.push("slit_overlap_a_ge_d");
+ if(firstMin===null)invalidReasons.push("no_first_minimum");
+ if(!dofDefined)invalidReasons.push("dof_undefined_do_le_f");
+ if(snr===null)invalidReasons.push("snr_undefined");
+ if(film.tir)invalidReasons.push("film_tir");
+ if(diverg>=300||i.w0_mm<=lamGMm)invalidReasons.push("gaussian_paraxial_invalid");
+ const valid=invalidReasons.length===0;
+ R={inputs:i,bad:bad,valid:valid,fr:fr,thetaC:thetaC,brewster:brewster,vPhase:vPhase,lamMed:lamMed,rNormal:rNormal,
+  di:di,mag:mag,dofDefined:dofDefined,fracGrooves:fracGrooves,fracOrder:fracOrder,invalidReasons:invalidReasons,powerD:powerD,fnum:fnum,airyR:airyR,airyD:airyD,rayleighArcsec:rayleighArcsec,hyper:hyper,dofNear:dofNear,dofFar:dofFar,dof:dof,
+  firstMin:firstMin,firstMinPos:firstMinPos,fringe:fringe,gratingAng:gratingAng,resolving:resolving,dLam:dLam,maxOrder:maxOrder,
+  zR:zR,wz:wz,diverg:diverg,rCurv:rCurv,peakI:peakI,peakIW:peakIW,gouy:gouy,
+  guiding:guiding,na:na,accept:accept,acceptClipped:acceptClipped,vNum:vNum,modes:modes,cutoff:cutoff,lossDb:lossDb,pOut:pOut,pinDbm:pinDbm,poutDbm:poutDbm,
+  film:film,bare:bare,orderFilm:orderFilm,qwThick:qwThick,rQw:rQw,cohMm:cohMm,cohFs:cohFs,michFringes:michFringes,pathDiffMm:pathDiffMm,
+  irradiance:irradiance,ephEv:ephEv,ephJ:ephJ,flux:flux,resp:resp,iPhoto:iPhoto,shot:shot,snr:snr,snrDb:snrDb,nep:nep,nepSpectral:nepSpectral,wienNm:wienNm,sigmaT4:sigmaT4};
+ render(bad);drawPlots();
+}
+function kpiCard(ar,en,val,unit,cls){if(val==="—")unit="";return '<div class="kpi '+(cls||"")+'"><div class="kl" data-ar="'+ar+'" data-en="'+en+'">'+(lang==="ar"?ar:en)+'</div><div class="kv">'+val+'</div><div class="ku">'+unit+'</div></div>';}
+function render(bad){
+ const r=R,t=T[lang],i=r.inputs,ar=lang==="ar";
+ $("kpis").innerHTML=
+  kpiCard("زاوية انكسار θt","Refraction angle θt",r.fr.tir?(ar?"انعكاس كلي":"TIR"):fmt(r.fr.thetaT,1),r.fr.tir?"":"°",r.fr.tir?"bad":"")+
+  kpiCard("انعكاسية فريسنل R","Fresnel reflectance R",fmt(r.fr.R*100,2),"%")+
+  kpiCard("زاوية بروستر θB","Brewster angle θB",fmt(r.brewster,1),"°")+
+  kpiCard("بعد صورة di","Image distance di",fmt(r.di,1),"mm",r.di!==null&&r.di<0?"warn":"")+
+  kpiCard("تكبير m","Magnification m",fmt(r.mag,3),"×")+
+  kpiCard("نصف قطر قرص Airy","Airy disk radius",fmt(r.airyR,2),"µm",r.airyD>2*i.pix_um?"warn":"")+
+  kpiCard("تباعد هدب Δy","Fringe spacing Δy",fmt(r.fringe,3),"mm")+
+  kpiCard("قدرة فصل محززة mN","Grating resolving mN",fmt(r.resolving,0),"",r.gratingAng===null?"bad":"")+
+  kpiCard("مدى رايلي zR","Rayleigh range zR",fmt(r.zR,1),"mm")+
+  kpiCard("نصف قطر حزمة w(z)","Beam radius w(z)",fmt(r.wz,3),"mm")+
+  kpiCard("فتحة عددية NA","Numerical aperture NA",fmt(r.na,3),"",r.na===null?"bad":r.acceptClipped?"warn":"")+
+  kpiCard("رقم V ليف","Fibre V-number",fmt(r.vNum,2),"",r.vNum!==null&&r.vNum>=2.405?"warn":"")+
+  kpiCard("طول تماسك تقريبي Lc","Approx. coherence Lc",fmt(r.cohMm,3),"mm")+
+  kpiCard("SNR كاشف (طلقة فقط)","Detector SNR (shot only)",fmt(r.snr,1),"",r.snr!==null&&r.snr<10?"warn":"");
+ const invFor=key=>{const ids=CTL[key].map(c=>c[0]).filter(id=>bad.includes(id));
+  return ids.length?[[t.invalid+" ("+ids.join(", ")+")","warn"]]:[];};
+ $("refractionOut").innerHTML=table([
+  ["زاوية انكسار θt (سنيل)","Refraction angle θt (Snell)",r.fr.tir?(ar?"انعكاس كلي — لا θt":"TIR — no θt"):fmt(r.fr.thetaT,2)+" °"],
+  ["زاوية حرجة θc","Critical angle θc",r.thetaC===null?(ar?"لا توجد (n1≤n2)":"none (n1≤n2)"):fmt(r.thetaC,2)+" °"],
+  ["زاوية بروستر θB","Brewster angle θB",fmt(r.brewster,2)+" °"],
+  ["انعكاسية Rs / Rp","Reflectance Rs / Rp",fmt(r.fr.Rs*100,3)+" % / "+fmt(r.fr.Rp*100,3)+" %"],
+  ["انعكاسية غير مستقطبة R","Unpolarised reflectance R",fmt(r.fr.R*100,3)+" %"],
+  ["نفاذية قدرة T=1−R (عديم امتصاص)","Power transmittance T=1−R (lossless)",fmt((1-r.fr.R)*100,3)+" %"],
+  ["انعكاسية سقوط عمودي","Normal-incidence reflectance",fmt(r.rNormal*100,3)+" %"],
+  ["سرعة طور في الوسط الثاني c/n2","Phase velocity c/n2",fmt(r.vPhase/1e8,4)+" ×10⁸ m/s"],
+  ["طول موجي في الوسط λ/n2","Wavelength in medium λ/n2",fmt(r.lamMed,1)+" nm"]]);
+ warns($("refractionWarn"),invFor("refraction")
+  .concat(r.fr.tir?[[t.tir,"bad"]]:[])
+  .concat(i.theta_i>85?[[t.grazing,"warn"]]:[])
+  .concat(i.n1!==i.n2&&Math.abs(i.theta_i-r.brewster)<1&&!r.fr.tir?[[t.brewNear,"ok"]]:[])
+  .concat(i.n1===i.n2?[[t.sameN,"warn"]]:[]));
+ $("lensOut").innerHTML=table([
+  ["بعد صورة di","Image distance di",r.di===null?(ar?"∞ (جسم عند البؤرة)":"∞ (object at focal point)"):fmt(r.di,2)+" mm"],
+  ["تكبير عرضي m=−di/do","Transverse magnification m=−di/do",fmt(r.mag,4)+" ×"],
+  ["قدرة عدسة P=1/f","Lens power P=1/f",fmt(r.powerD,2)+" D"],
+  ["عدد بؤري N=f/D","f-number N=f/D","f/"+fmt(r.fnum,2)],
+  ["نصف قطر / قطر قرص Airy","Airy radius / diameter",fmt(r.airyR,3)+" / "+fmt(r.airyD,3)+" µm"],
+  ["حد رايلي الزاوي 1.22λ/D","Rayleigh angular limit 1.22λ/D",fmt(r.rayleighArcsec,3)+" arcsec"],
+  ["مسافة فرط بؤري (مبسطة موسومة)","Hyperfocal distance (labelled simplified)",fmt(r.hyper,0)+" mm"],
+  ["عمق مجال قريب / بعيد (مبسط موسوم)","DOF near / far (labelled simplified)",!r.dofDefined?"—":fmt(r.dofNear,1)+" / "+(r.dofFar===null?"∞":fmt(r.dofFar,1))+" mm"],
+  ["عمق مجال كلي (مبسط موسوم)","Total DOF (labelled simplified)",!r.dofDefined?"—":r.dof===null?"∞":fmt(r.dof,1)+" mm"]]);
+ warns($("lensWarn"),invFor("lens")
+  .concat(!r.dofDefined?[[t.dofNA,"warn"]]:[])
+  .concat(r.di===null?[[t.atFocal,"warn"]]:r.di<0?[[t.virtual,"warn"]]:[])
+  .concat(r.airyD>2*i.pix_um?[[t.airyBig,"warn"]]:r.airyD<i.pix_um?[[t.airySmall,"ok"]]:[])
+  .concat(r.fnum<1?[[t.fnumLow,"warn"]]:[]));
+ $("diffractionOut").innerHTML=table([
+  ["أول حد أدنى شق مفرد","Single-slit first minimum",r.firstMin===null?"—":fmt(r.firstMin,4)+" ° ("+fmt(r.firstMinPos,2)+" mm)"],
+  ["تباعد هدب Δy=λL/d (تقريب زاوية صغيرة موسوم)","Fringe spacing Δy=λL/d (labelled small-angle approx.)",fmt(r.fringe,4)+" mm"],
+  ["زاوية محززة رتبة m","Grating angle, order m",r.gratingAng===null?(ar?"لا رتبة منتشرة":"no propagating order"):fmt(r.gratingAng,4)+" °"],
+  ["أقصى رتبة منتشرة floor(d/λ)","Max propagating order floor(d/λ)",String(r.maxOrder)],
+  ["قدرة فصل R=mN","Resolving power R=mN",fmt(r.resolving,0)],
+  ["عرض خط Δλ=λ/(mN)","Line width Δλ=λ/(mN)",r.dLam===null?"—":fmt(r.dLam,4)+" nm"]]);
+ warns($("diffractionWarn"),invFor("diffraction")
+  .concat(r.gratingAng===null?[[t.orderBad,"bad"]]:[])
+  .concat(i.slit_a>=i.sep_d?[[t.slitWide,"warn"]]:[])
+  .concat(r.firstMin===null?[[t.noMin,"warn"]]:[])
+  .concat(i.order_m===0?[[t.orderZero,"warn"]]:[])
+  .concat(i.lam_d/(i.sep_d*1e6)>=0.1?[[t.fringeApprox,"warn"]]:[])
+  .concat(r.fracGrooves||r.fracOrder?[[t.fracOrder,"bad"]]:[])
+  .concat((2*Math.max(2.5*(i.lam_d*i.screen_l/(i.slit_a*1000)),6*r.fringe,1)/6000)>r.fringe/2?[[t.aliasWarn,"warn"]]:[]));
+ $("gaussianOut").innerHTML=table([
+  ["مدى رايلي zR","Rayleigh range zR",fmt(r.zR,2)+" mm"],
+  ["نصف قطر حزمة w(z)","Beam radius w(z)",fmt(r.wz,4)+" mm"],
+  ["تباعد نصف زاوية θ","Half-angle divergence θ",fmt(r.diverg,4)+" mrad"],
+  ["انحناء جبهة موجة R(z)","Wavefront curvature R(z)",r.rCurv===null?"— (∞)":fmt(r.rCurv,1)+" mm"],
+  ["شدة ذروة عند z ‏2P/(πw²)","Peak intensity at z, 2P/(πw²)",fmt(r.peakI,3)+" W/cm²"],
+  ["شدة ذروة عند الخصر","Peak intensity at waist",fmt(r.peakIW,3)+" W/cm²"],
+  ["طور غوي atan(z/zR)","Gouy phase atan(z/zR)",fmt(r.gouy,2)+" °"]]);
+ warns($("gaussianWarn"),invFor("gaussian")
+  .concat(i.p_g>=0.005?[[t.laserWarn,"warn"]]:[])
+  .concat(r.diverg>=300||i.w0_mm<=i.lam_g*1e-6?[[t.gaussParaxial,"bad"]]:[])
+  .concat(i.z_mm>5*r.zR?[[t.farField,"ok"]]:[]));
+ $("fibreOut").innerHTML=table([
+  ["فتحة عددية NA","Numerical aperture NA",fmt(r.na,4)],
+  [r.acceptClipped?"زاوية قبول في الهواء (مقصوصة 90° — NA≥1، موسومة)":"زاوية قبول في الهواء",r.acceptClipped?"Acceptance angle in air (clipped 90° — NA≥1, labelled)":"Acceptance angle in air",r.accept===null?"—":fmt(r.accept,2)+" °"],
+  ["رقم V","V-number",fmt(r.vNum,3)],
+  ["نظام الليف","Fibre regime",r.vNum===null?"—":(r.vNum<2.405?(ar?"أحادي النمط":"single-mode"):(ar?"متعدد الأنماط":"multimode"))],
+  ["عدد أنماط (تقريبي موسوم)","Mode count (labelled approx.)",r.modes===null?"—":fmt(r.modes,1)],
+  ["طول موجي قاطع λc","Cutoff wavelength λc",r.cutoff===null?"—":fmt(r.cutoff,0)+" nm"],
+  ["خسارة كلية αL","Total loss αL",fmt(r.lossDb,2)+" dB"],
+  ["قدرة خرج Pout","Output power Pout",fmt(r.pOut,4)+" mW"],
+  ["دخل / خرج dBm","Input / output dBm",fmt(r.pinDbm,2)+" / "+fmt(r.poutDbm,2)+" dBm"]]);
+ warns($("fibreWarn"),invFor("fibre")
+  .concat(!r.guiding?[[t.noGuide,"bad"]]:[])
+  .concat(r.acceptClipped?[[t.naBig,"bad"]]:[])
+  .concat(r.vNum!==null&&r.vNum>=2.405?[[t.multiMode,"warn"]]:[])
+  .concat(r.vNum!==null&&r.vNum>2.2&&r.vNum<2.6?[[t.nearCut,"warn"]]:[])
+  .concat(r.lossDb>30?[[t.lossHigh,"warn"]]:[]));
+ const phaseTxt=ar?((i.nfilm>i.n0_f?"π عند السطح الأول":"لا π عند السطح الأول")+" · "+(i.nsub>i.nfilm?"π عند سطح الركيزة":"لا π عند سطح الركيزة"))
+                  :((i.nfilm>i.n0_f?"π at first surface":"no π at first surface")+" · "+(i.nsub>i.nfilm?"π at substrate surface":"no π at substrate surface"));
+ $("filmOut").innerHTML=table([
+  ["انعكاسية غشاء Rs / Rp","Film reflectance Rs / Rp",fmt(r.film.Rs*100,3)+" % / "+fmt(r.film.Rp*100,3)+" %"],
+  ["انعكاسية غشاء غير مستقطبة","Film unpolarised reflectance",fmt(r.film.R*100,3)+" %"],
+  ["انعكاسية ركيزة عارية (نفس الزاوية)","Bare substrate reflectance (same angle)",fmt(r.bare.R*100,3)+" %"],
+  ["رتبة تداخل 2nf·d·cosθt/λ","Interference order 2nf·d·cosθt/λ",fmt(r.orderFilm,3)],
+  ["سمك ربع موجة λ/(4nf) (عمودي، موسوم)","Quarter-wave thickness λ/(4nf) (normal incidence, labelled)",fmt(r.qwThick,1)+" nm"],
+  ["انعكاسية ربع موجة (موسومة، عمودي)","Quarter-wave reflectance (labelled, normal)",fmt(r.rQw*100,3)+" %"],
+  ["انعكاس طور عند السطحين (تبسيط شبه عمودي موسوم)","Phase change at surfaces (labelled near-normal simplification)",phaseTxt],
+  ["طول تماسك تقريبي λ²/Δλ","Approx. coherence length λ²/Δλ",fmt(r.cohMm,4)+" mm"],
+  ["زمن تماسك تقريبي Lc/c","Approx. coherence time Lc/c",fmt(r.cohFs,1)+" fs"],
+  ["هدب مايكلسون 2ΔL/λ","Michelson fringes 2ΔL/λ",fmt(r.michFringes,2)]]);
+ warns($("filmWarn"),invFor("film")
+  .concat(filmSampling(i,r.film).alias?[[t.filmAliasWarn,"warn"]]:[])
+  .concat(r.film.tir?[[t.filmTir,"bad"]]:[])
+  .concat(r.pathDiffMm>r.cohMm?[[t.cohShort,"warn"]]:[])
+  .concat(i.dlam_nm>i.lam_film/2?[[t.dlamWide,"warn"]]:[])
+  .concat(!r.film.tir&&r.film.R>r.bare.R?[[t.filmWorse,"warn"]]:[]));
+ $("detectorOut").innerHTML=table([
+  ["إشعاعية E=P/A","Irradiance E=P/A",fmt(r.irradiance,3)+" W/m²"],
+  ["طاقة فوتون hc/λ","Photon energy hc/λ",fmt(r.ephEv,4)+" eV"],
+  ["فيض فوتونات P/E","Photon flux P/E",fmt(r.flux,3)+" /s"],
+  ["استجابية QE·eλ/(hc)","Responsivity QE·eλ/(hc)",fmt(r.resp,4)+" A/W"],
+  ["تيار ضوئي I=R·P","Photocurrent I=R·P",fmt(r.iPhoto*1000,4)+" mA"],
+  ["ضوضاء طلقة √(2eIB)","Shot noise √(2eIB)",fmt(r.shot,3)+" A"],
+  ["SNR (طلقة فقط، حد متفائل موسوم)","SNR (shot only, labelled optimistic)",r.snr===null?"—":fmt(r.snr,1)+" ("+fmt(r.snrDb,1)+" dB)"],
+  ["NEP طلقي in/R (داخل عرض النطاق B)","Shot-noise NEP in/R (within bandwidth B)",r.nep===null?"—":fmt(r.nep,3)+" W in B ("+fmt(r.nepSpectral,3)+" W/√Hz)"],
+  ["قمة فين λmax=b/T","Wien peak λmax=b/T",fmt(r.wienNm,1)+" nm"],
+  ["قدرة جسم أسود σT⁴","Blackbody exitance σT⁴",fmt(r.sigmaT4,3)+" W/m²"]]);
+ warns($("detectorWarn"),invFor("detector")
+  .concat(r.snr===null?[[t.qeZero,"warn"]]:r.snr<10?[[t.snrLow,"warn"]]:[]));
+}
+function drawPlots(){
+ const r=R,i=r.inputs,ar=lang==="ar";
+ plot("refractionCanvas",[
+  {c:"#38e1ff",f:a=>fresnel(i.n1,i.n2,a).Rs*100},
+  {c:"#ff5ea8",f:a=>fresnel(i.n1,i.n2,a).Rp*100},
+  {c:"#34ffb2",f:a=>fresnel(i.n1,i.n2,a).R*100}],
+  0,90,0,105,"θi (°)","R (%)",[i.theta_i,r.fr.R*100],null,
+  [["Rs","#38e1ff"],["Rp","#ff5ea8"],["R","#34ffb2"]]);
+ const doMax=Math.max(500,i.do_mm*1.4,i.f_mm*6);
+ plot("lensCanvas",[{c:"#34ffb2",f:dd=>dd===i.f_mm?NaN:i.f_mm*dd/(dd-i.f_mm)}],
+  0,doMax,Math.min(-i.f_mm*2,r.di!==null&&r.di<0?r.di*1.15:0),Math.max(i.f_mm*4,r.di!==null&&r.di>0?r.di*1.2:0),
+  "do (mm)","di (mm)",r.di===null?null:[i.do_mm,r.di],i.f_mm,null,null,lensSamples(i.f_mm,i.do_mm,doMax));
+ const envHalf=i.lam_d*i.screen_l/(i.slit_a*1000);
+ const xMax=Math.max(2.5*envHalf,6*r.fringe,1);
+ plot("diffractionCanvas",[{c:"#8a7dff",f:x=>{
+   const s=(x/1000)/Math.sqrt(i.screen_l*i.screen_l+Math.pow(x/1000,2));
+   const beta=Math.PI*i.slit_a*1e6*s/i.lam_d, alpha=Math.PI*i.sep_d*1e6*s/i.lam_d;
+   const sinc=Math.abs(beta)<1e-9?1:Math.sin(beta)/beta;
+   return sinc*sinc*Math.pow(Math.cos(alpha),2);}}],
+  -xMax,xMax,0,1.08,"x (mm)","I/I0",[0,1],null,null,null,
+  Math.min(6000,Math.max(240,Math.ceil(2*xMax/Math.max(r.fringe/4,1e-9)))));
+ const zMax=Math.max(3*r.zR,i.z_mm*1.5,10);
+ plot("gaussianCanvas",[{c:"#38e1ff",f:z=>i.w0_mm*Math.sqrt(1+Math.pow(z/r.zR,2))}],
+  0,zMax,0,i.w0_mm*Math.sqrt(1+Math.pow(zMax/r.zR,2))*1.12,"z (mm)","w (mm)",[i.z_mm,r.wz]);
+ const lMax=Math.max(i.len_f*1.5,1);
+ plot("fibreCanvas",[{c:"#34ffb2",f:l=>i.pin_f*Math.pow(10,-i.atten*l/10)}],
+  0,lMax,0,Math.max(i.pin_f*1.1,0.001),"L (km)","P (mW)",[i.len_f,r.pOut]);
+ const filmS=filmSampling(i,r.film),filmRatio=filmS.ratio,filmXMax=filmS.xMax;
+ let filmPeak=0;for(let k=0;k<=filmS.samples;k++){const q=filmXMax*k/filmS.samples;
+  filmPeak=Math.max(filmPeak,filmR(i.n0_f,i.nfilm,i.nsub,q*i.lam_film,i.lam_film,i.ang_film).R*100);}
+ const filmYMax=Math.min(108,Math.max(10,filmPeak*1.15,r.film.R*100*1.15));
+ plot("filmCanvas",[{c:"#ff5ea8",f:q=>filmR(i.n0_f,i.nfilm,i.nsub,q*i.lam_film,i.lam_film,i.ang_film).R*100}],
+  0,filmXMax,0,filmYMax,"d/λ","R (%)",[filmRatio,r.film.R*100],null,null,null,filmS.samples);
+ const peakLam=r.wienNm,peakVal=Math.pow(peakLam*1e-9,-5)/(Math.exp(HPL*C0/(peakLam*1e-9*KB*i.tbb))-1);
+ plot("detectorCanvas",[{c:"#ffd166",f:l=>planckRel(l,i.tbb,peakVal)}],
+  peakLam*0.15,peakLam*4,0,1.08,"λ (nm)","Bλ/Bmax",[peakLam,1]);
+ if(csvRes)drawCsvPlot();
+}
+// CSV spectrum
+const MAX_CSV_CHARS=200000;
+function normCsvFingerprint(text){if(text===null||text===undefined)return null;
+ return String(text).replace(/\r\n?/g,"\n").split("\n").map(ln=>ln.trim()).join("\n").replace(/\n+$/,"");}
+function isSampleCsv(text){return csvSampleText!==null&&normCsvFingerprint(text)===normCsvFingerprint(csvSampleText);}
+function csvErr(ar,en){const e=new Error(ar);e.ar=ar;e.en=en;return e;}
+function parseCsvLine(ln,rowNum){
+ const fields=[];let cur="",inQ=false,quoted=false;
+ for(let k=0;k<ln.length;k++){const ch=ln[k];
+  if(inQ){if(ch==='"'){if(ln[k+1]==='"'){cur+='"';k++;}else inQ=false;}else cur+=ch;}
+  else if(ch==='"'&&cur.trim()===""){inQ=true;quoted=true;cur="";}
+  else if(ch===","){fields.push(cur);cur="";quoted=false;}
+  else if(ch==='"')throw csvErr("اقتباس CSV غير قياسي في صف "+rowNum+" — استخدم اقتباساً قياسياً حول الحقل كاملاً أو بلا اقتباس","Non-standard CSV quoting in row "+rowNum+" — quote the whole field in standard CSV form or not at all");
+  else cur+=ch;}
+ if(inQ)throw csvErr("اقتباس CSV غير مغلق في صف "+rowNum,"Unclosed CSV quote in row "+rowNum);
+ fields.push(cur);return fields;
+}
+const NUM_RE=/^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/;
+function parseCsv(text){
+ if(text.length>MAX_CSV_CHARS)throw csvErr("النص الملصق يتجاوز حد "+MAX_CSV_CHARS+" حرف المعلن قبل التحليل","Pasted text exceeds the declared "+MAX_CSV_CHARS+"-character limit before parsing");
+ const rawLines=text.split(/\r?\n/);
+ const entries=[];rawLines.forEach((ln,idx)=>{if(ln.trim().length)entries.push({ln:ln,row:idx+1});});
+ if(!entries.length)throw csvErr("لا بيانات","No data");
+ let start=0;
+ const first=parseCsvLine(entries[0].ln,entries[0].row).map(s=>s.trim().toLowerCase());
+ if(first.length===2&&first[0]==="wavelength_nm"&&first[1]==="value")start=1;
+ else if(first.some(c=>!NUM_RE.test(c)))throw csvErr("صف أول غير رقمي: العنوان الوحيد المقبول wavelength_nm,value","Non-numeric first row: the only accepted header is wavelength_nm,value");
+ const rows=entries.slice(start);
+ if(rows.length>500)throw csvErr("تجاوز حد 500 صف معلن: "+rows.length,"Exceeds the declared 500-row limit: "+rows.length);
+ if(rows.length<5)throw csvErr("يلزم 5 نقاط على الأقل","At least 5 points required");
+ const pts=[];let prev=-Infinity;
+ rows.forEach(entry=>{
+  const rowNum=entry.row;
+  const parts=parseCsvLine(entry.ln,rowNum);
+  if(parts.length!==2)throw csvErr("صف "+rowNum+" ليس عمودين بالضبط","Row "+rowNum+" does not have exactly two columns");
+  const a=parts[0].trim(),b=parts[1].trim();
+  if(a===""||b==="")throw csvErr("قيمة فارغة في صف "+rowNum,"Empty value in row "+rowNum);
+  if(!NUM_RE.test(a)||!NUM_RE.test(b))throw csvErr("قيمة ليست عدداً عشرياً/علمياً صارماً في صف "+rowNum+" (يُرفض hex/binary وNaN واللانهاية)","Value is not a strict decimal/scientific number in row "+rowNum+" (hex/binary, NaN and infinity are rejected)");
+  const lam=Number(a),v=Number(b);
+  if(!isFinite(lam)||!isFinite(v))throw csvErr("قيمة غير منتهية في صف "+rowNum,"Non-finite value in row "+rowNum);
+  if(lam<10||lam>100000)throw csvErr("طول موجي خارج الحد المعلن 10–100000 nm في صف "+rowNum,"Wavelength outside the declared 10–100000 nm limit in row "+rowNum);
+  if(v<0||v>100)throw csvErr("قيمة خارج 0–100٪ المعلنة في صف "+rowNum,"Value outside the declared 0–100% in row "+rowNum);
+  if(lam<=prev)throw csvErr("الطول الموجي يجب أن يتزايد بصرامة (مكرر/غير مرتب) عند صف "+rowNum,"Wavelength must strictly increase (duplicate/unordered) at row "+rowNum);
+  prev=lam;pts.push([lam,v]);});
+ if(pts.every(p=>p[1]===pts[0][1]))throw csvErr("كل القيم متساوية — لا ذروة ولا FWHM","All values are equal — no peak or FWHM");
+ return pts;
+}
+function analyseSpectrum(pts){
+ let pk=0;pts.forEach((p,idx)=>{if(p[1]>pts[pk][1])pk=idx;});
+ const peak=pts[pk],minV=Math.min(...pts.map(p=>p[1]));
+ const level=minV+(peak[1]-minV)/2;
+ let left=null,right=null;
+ for(let j=pk-1;j>=0;j--){if(pts[j][1]<=level){
+  const x0=pts[j][0],y0=pts[j][1],x1=pts[j+1][0],y1=pts[j+1][1];
+  left=y1===y0?x0:x0+(level-y0)*(x1-x0)/(y1-y0);break;}}
+ for(let j=pk+1;j<pts.length;j++){if(pts[j][1]<=level){
+  const x0=pts[j-1][0],y0=pts[j-1][1],x1=pts[j][0],y1=pts[j][1];
+  right=y1===y0?x1:x0+(level-y0)*(x1-x0)/(y1-y0);break;}}
+ const fwhm=(left!==null&&right!==null)?right-left:null;
+ let area=0,moment=0;
+ for(let j=1;j<pts.length;j++){const dx=pts[j][0]-pts[j-1][0];
+  area+=dx*(pts[j][1]+pts[j-1][1])/2;
+  moment+=dx*(pts[j-1][0]*pts[j-1][1]+pts[j][0]*pts[j][1])/2;}
+ const mean=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+ const std=Math.sqrt(pts.reduce((s,p)=>s+Math.pow(p[1]-mean,2),0)/pts.length);
+ const centroid=area>0?moment/area:null;
+ const peakCount=pts.filter(p=>p[1]===peak[1]).length;
+ let localMaxima=0;
+ for(let j=1;j<pts.length-1;j++){
+  if((pts[j][1]>pts[j-1][1]&&pts[j][1]>=pts[j+1][1])||(pts[j][1]>=pts[j-1][1]&&pts[j][1]>pts[j+1][1]))localMaxima++;}
+ return{n:pts.length,pts:pts,peakLam:peak[0],peakVal:peak[1],peakCount:peakCount,localMaxima:localMaxima,
+  multiPeak:localMaxima>1,duplicatePeak:peakCount>1,
+  minVal:minV,level:level,left:left,right:right,fwhm:fwhm,area:area,mean:mean,std:std,centroid:centroid};
+}
+function drawCsvPlot(){
+ if(!csvRes)return;
+ const xs=csvRes.pts.map(p=>p[0]),ys=csvRes.pts.map(p=>p[1]);
+ const interp=x=>{
+  const pts=csvRes.pts;
+  if(x<=pts[0][0])return pts[0][1];
+  for(let j=1;j<pts.length;j++)if(x<=pts[j][0]){
+   const x0=pts[j-1][0],y0=pts[j-1][1],x1=pts[j][0],y1=pts[j][1];
+   return y0+(y1-y0)*(x-x0)/(x1-x0);}
+  return pts[pts.length-1][1];};
+ plot("csvCanvas",[{c:"#34ffb2",f:interp}],Math.min(...xs),Math.max(...xs),0,Math.max(...ys)*1.12,
+  "λ (nm)","value (%)",[csvRes.peakLam,csvRes.peakVal],csvRes.level,null,csvRes.pts);
+}
+function renderCsv(){
+ const ar=lang==="ar";
+ $("csvText").setAttribute("aria-invalid",csvError&&csvErrorKind==="parse"?"true":"false");
+ if(csvRes){
+  $("csvOut").innerHTML=table([
+   ["نقاط محللة","Points analysed",String(csvRes.n)],
+   ["ذروة عند / قيمة","Peak at / value",fmt(csvRes.peakLam,1)+" nm / "+fmt(csvRes.peakVal,2)+" %"],
+   ["أدنى قيمة (خط أساس)","Minimum (baseline)",fmt(csvRes.minVal,2)+" %"],
+   ["مستوى نصف القمة","Half-maximum level",fmt(csvRes.level,2)+" %"],
+   ["عبور أيسر / أيمن (استيفاء خطي)","Left / right crossing (linear interp.)",fmt(csvRes.left,1)+" / "+fmt(csvRes.right,1)+" nm"],
+   ["FWHM","FWHM",csvRes.fwhm===null?(ar?"غير محصور":"not bracketed"):fmt(csvRes.fwhm,2)+" nm"],
+   ["مساحة شبه منحرف","Trapezoidal area",fmt(csvRes.area,1)+" nm·%"],
+   ["متوسط / انحراف معياري مجتمعي","Mean / population std",fmt(csvRes.mean,3)+" / "+fmt(csvRes.std,3)+" %"],
+   ["مركز ثقل طيفي (∫λv dλ/∫v dλ شبه منحرف)","Spectral centroid (trapezoidal ∫λv dλ/∫v dλ)",fmt(csvRes.centroid,1)+" nm"]]);
+  $("csvTable").innerHTML='<table><thead><tr><th scope="col">wavelength_nm</th><th scope="col">value (%)</th></tr></thead><tbody>'+
+   csvRes.pts.slice(0,50).map(p=>"<tr><td>"+fmt(p[0],2)+"</td><td>"+fmt(p[1],3)+"</td></tr>").join("")+"</tbody></table>"+
+   (csvRes.pts.length>50?'<p class="figcap">'+(ar?"يُعرض أول 50 صفاً من ":"Showing first 50 rows of ")+csvRes.pts.length+"</p>":"");
+  const list=[];
+  if(csvError)list.push([ar?csvError.ar:csvError.en,"bad"]);
+  if(csvDirty)list.push([T[lang].csvStale+(csvResultSynthetic?(ar?" (النتيجة القديمة من العيّنة الاصطناعية الموسومة)":" (stale result is from the labelled synthetic sample)"):""),"warn"]);
+  else if(!csvError)list.push([csvResultSynthetic?T[lang].csvSynth:T[lang].csvOk,csvResultSynthetic?"warn":"ok"]);
+  if(csvRes.fwhm===null)list.push([T[lang].fwhmOpen,"bad"]);
+  if(csvRes.multiPeak)list.push([T[lang].csvMulti,"warn"]);
+  if(csvRes.duplicatePeak)list.push([T[lang].csvDupPeak,"warn"]);
+  warns($("csvWarn"),list);
+  drawCsvPlot();
+ }else{
+  $("csvOut").innerHTML="";$("csvTable").innerHTML="";
+  const cc=$("csvCanvas");if(cc.getContext)cc.getContext("2d").clearRect(0,0,cc.width,cc.height);
+  const list=[];
+  if(csvError)list.push([ar?csvError.ar:csvError.en,"bad"]);
+  if(csvDirty&&csvError)list.push([T[lang].csvStale,"warn"]);
+  warns($("csvWarn"),list);
+ }
+}
+function analyseCsv(silent){
+ const text=$("csvText").value;
+ try{
+  csvRes=analyseSpectrum(parseCsv(text));
+  csvAnalysedText=text;csvDirty=false;csvError=null;csvErrorKind=null;
+  csvResultSynthetic=isSampleCsv(text);
+  csvSynthetic=csvResultSynthetic;
+  renderCsv();
+  if(!silent)logEv("حُلّل طيف CSV: ذروة "+fmt(csvRes.peakLam,0)+" nm وFWHM ‏"+fmt(csvRes.fwhm,1)+" nm","Spectrum CSV analysed: peak "+fmt(csvRes.peakLam,0)+" nm, FWHM "+fmt(csvRes.fwhm,1)+" nm");
+ }catch(e){
+  csvRes=null;csvResultSynthetic=false;csvSynthetic=false;
+  csvError={ar:e.ar||e.message,en:e.en||e.message};csvErrorKind="parse";
+  csvAnalysedText=text;csvDirty=false;
+  renderCsv();
+ }
+}
+function sampleCsv(){
+ const rows=["wavelength_nm,value"];
+ for(let lam=400;lam<=700;lam+=10){
+  const v=5+85*Math.exp(-Math.pow(lam-550,2)/(2*34*34));
+  rows.push(lam+","+v.toFixed(2));}
+ csvSampleText=rows.join("\n");
+ $("csvText").value=csvSampleText;analyseCsv(true);
+}
+$("csvRun").addEventListener("click",()=>analyseCsv(false));
+$("csvSample").addEventListener("click",()=>{sampleCsv();logEv("حُمّلت عيّنة طيف اصطناعية موسومة","Labelled synthetic spectrum sample loaded");});
+$("csvText").addEventListener("input",()=>{
+ csvDirty=(csvAnalysedText===null)?$("csvText").value.trim().length>0:normCsvFingerprint($("csvText").value)!==normCsvFingerprint(csvAnalysedText);
+ csvSynthetic=isSampleCsv($("csvText").value);
+ if(csvRes||csvError)renderCsv();
+});
+$("csvFile").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+ if(f.size>2*1024*1024){csvError={ar:"الملف أكبر من حد 2MB المعلن — النتيجة المعروضة قديمة",en:"File exceeds the declared 2 MB limit — shown result is stale"};
+  csvErrorKind="file";csvDirty=true;renderCsv();return;}
+ f.text().then(txt=>{$("csvText").value=txt;analyseCsv(false);})
+ .catch(()=>{csvError={ar:"تعذّرت قراءة الملف — النتيجة المعروضة قديمة",en:"Could not read the file — shown result is stale"};
+  csvErrorKind="file";csvDirty=true;renderCsv();});});
+// Export (formula-injection sanitised, no NaN/Infinity)
+function safeCell(s){if(typeof s==="number")return String(s);s=String(s);if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function cleanVal(v){if(typeof v==="number")return isFinite(v)?Number(v.toPrecision(8)):null;return v;}
+const VALID_DEFINITION="valid=true only when: no clamped/defaulted inputs, integer m/N, fibre guiding with NA<1, propagating grating order with m>0, a<d, first minimum exists, do>f (DOF defined), SNR defined, no film TIR, paraxial Gaussian valid, and CSV analysed without rejection/staleness, bracketed FWHM and no multiple/repeated peaks; synthetic CSV is flagged separately (csv_result_synthetic) and does not by itself invalidate";
+function currentInvalidReasons(){
+ const reasons=(R.invalidReasons||[]).slice();
+ if(csvError)reasons.push(csvErrorKind==="file"?"csv_file_error":"csv_rejected");
+ if(csvDirty)reasons.push("csv_stale");
+ if(!csvRes&&!csvError)reasons.push("csv_not_analysed");
+ if(csvRes&&csvRes.fwhm===null)reasons.push("csv_fwhm_unbracketed");
+ if(csvRes&&csvRes.multiPeak)reasons.push("csv_multiple_peaks");
+ if(csvRes&&csvRes.duplicatePeak)reasons.push("csv_repeated_peak");
+ return reasons;
+}
+function exportRows(){
+ const r=R,i=r.inputs;
+ const reasons=currentInvalidReasons();
+ const rows=[["lab","LAB 22 Optical Engineering & Photonics"],["valid",reasons.length===0],
+  ["valid_definition",VALID_DEFINITION],["invalid_reasons",reasons.join(";")||"none"],
+  ["clamped_inputs",r.bad.join(" ")||"none"]];
+ const unitSuffix=u=>({"°":"deg","µm":"um","cm²":"cm2","dB/km":"db_per_km","—":"dimensionless","×":"dimensionless"}[u]||u.toLowerCase());
+ Object.values(CTL).flat().forEach(c=>{const suf=unitSuffix(c[3]);
+  rows.push(["input_"+c[0]+(c[0].endsWith("_"+suf)?"":"_"+suf),i[c[0]]]);});
+ rows.push(
+  ["theta_t_deg",r.fr.thetaT],["tir",r.fr.tir],["theta_c_deg",r.thetaC],["brewster_deg",r.brewster],
+  ["fresnel_rs",r.fr.Rs],["fresnel_rp",r.fr.Rp],["fresnel_r",r.fr.R],["phase_velocity_m_s",r.vPhase],["lambda_medium_nm",r.lamMed],
+  ["di_mm",r.di],["magnification",r.mag],["lens_power_d",r.powerD],["f_number",r.fnum],
+  ["airy_radius_um",r.airyR],["airy_diameter_um",r.airyD],["rayleigh_arcsec",r.rayleighArcsec],
+  ["hyperfocal_mm_simplified",r.hyper],["dof_near_mm_simplified",r.dofNear],["dof_far_mm_simplified",r.dofFar],["dof_mm_simplified",r.dof],
+  ["first_min_deg",r.firstMin],["fringe_spacing_mm",r.fringe],["grating_angle_deg",r.gratingAng],
+  ["resolving_power",r.resolving],["delta_lambda_nm",r.dLam],["max_order",r.maxOrder],
+  ["rayleigh_range_mm",r.zR],["w_z_mm",r.wz],["divergence_mrad",r.diverg],["curvature_mm",r.rCurv],
+  ["peak_intensity_w_cm2",r.peakI],["gouy_deg",r.gouy],
+  ["fibre_na",r.na],["acceptance_deg",r.accept],["acceptance_clipped_na_ge_1",r.acceptClipped],["v_number",r.vNum],["mode_count_approx",r.modes],
+  ["cutoff_nm",r.cutoff],["loss_db",r.lossDb],["p_out_mw",r.pOut],
+  ["film_r",r.film.R],["film_rs",r.film.Rs],["film_rp",r.film.Rp],["bare_r",r.bare.R],
+  ["film_order",r.orderFilm],["quarter_wave_nm",r.qwThick],["r_quarter_wave_labelled",r.rQw],
+  ["coherence_mm_approx",r.cohMm],["michelson_fringes",r.michFringes],
+  ["irradiance_w_m2",r.irradiance],["photon_energy_ev",r.ephEv],["photon_flux_per_s",r.flux],
+  ["responsivity_a_w",r.resp],["photocurrent_a",r.iPhoto],["shot_noise_a",r.shot],
+  ["snr_shot_only",r.snr],["snr_db",r.snrDb],["nep_w_in_bandwidth_b",r.nep],["nep_w_per_sqrt_hz",r.nepSpectral],["wien_peak_nm",r.wienNm],["sigma_t4_w_m2",r.sigmaT4],
+  ["csv_peak_nm",csvRes?csvRes.peakLam:null],["csv_peak_value_pct",csvRes?csvRes.peakVal:null],
+  ["csv_fwhm_nm",csvRes?csvRes.fwhm:null],["csv_area_nm_pct",csvRes?csvRes.area:null],
+  ["csv_mean_pct",csvRes?csvRes.mean:null],["csv_std_pct",csvRes?csvRes.std:null],
+  ["csv_centroid_nm",csvRes?csvRes.centroid:null],["csv_n",csvRes?csvRes.n:null],
+  ["csv_synthetic",csvRes?csvSynthetic:null],["csv_result_synthetic",csvRes?csvResultSynthetic:null],
+  ["csv_text_matches_sample",isSampleCsv($("csvText").value)],
+  ["csv_multiple_peaks",csvRes?csvRes.multiPeak:null],["csv_repeated_peak",csvRes?csvRes.duplicatePeak:null],
+  ["csv_peak_count",csvRes?csvRes.peakCount:null],
+  ["csv_stale",csvDirty],["csv_rejected",csvErrorKind==="parse"]);
+ return rows.map(row=>[row[0],cleanVal(row[1])]);
+}
+function download(name,content,type){const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([content],{type:type}));a.download=name;a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+$("exportCsv").addEventListener("click",()=>{
+ download("lab-optics-photonics-results.csv","metric,value\n"+exportRows().map(r=>safeCell(r[0])+","+safeCell(r[1]===null?"":r[1])).join("\n"),"text/csv");
+ logEv("صُدّرت النتائج CSV","Results exported as CSV");});
+$("exportJson").addEventListener("click",()=>{
+ const obj={};exportRows().forEach(r=>obj[r[0]]=r[1]);
+ download("lab-optics-photonics-results.json",JSON.stringify(obj,null,2),"application/json");
+ logEv("صُدّرت النتائج JSON","Results exported as JSON");});
+// Language
+function applyLang(rerender){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=lang==="ar"?el.dataset.ar:el.dataset.en;});
+ document.querySelectorAll("[data-ar-label]").forEach(el=>{el.setAttribute("aria-label",lang==="ar"?el.dataset.arLabel:el.dataset.enLabel);});
+ $("langAr").setAttribute("aria-pressed",lang==="ar");$("langEn").setAttribute("aria-pressed",lang==="en");
+ $("sabInput").placeholder=lang==="ar"?"اسأل صابونة…":"Ask Sabouna…";
+ $("sabInput").setAttribute("aria-label",lang==="ar"?"سؤالك":"Your question");
+ $("sabClose").setAttribute("aria-label",lang==="ar"?"إغلاق":"Close");
+ $("sabBtn").setAttribute("aria-label",lang==="ar"?"صابونة AI":"Sabouna AI");
+ $("sabPanel").setAttribute("aria-label",lang==="ar"?"صابونة AI":"Sabouna AI");
+ $("csvFile").setAttribute("aria-label",lang==="ar"?"ملف CSV":"CSV file");
+ document.querySelectorAll("#eventLog li").forEach(li=>{if(li.dataset.ar)li.innerHTML="<b>"+li.dataset.time+"</b> "+(lang==="ar"?li.dataset.ar:li.dataset.en);});
+ renderQuick();
+ if(rerender){compute();renderCsv();}
+ const hello=document.querySelector("#sabMsgs .msg[data-hello]");if(hello)hello.textContent=T[lang].hello;
+}
+$("langAr").addEventListener("click",()=>{lang="ar";applyLang(true);});
+$("langEn").addEventListener("click",()=>{lang="en";applyLang(true);});
+// Sabouna AI
+const sabHistory=[];
+function sabMsg(text,who){const d=document.createElement("div");d.className="msg "+who;d.setAttribute("dir","auto");d.textContent=text;$("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=1e9;return d;}
+function renderQuick(){const t=T[lang];$("sabQuick").innerHTML=[t.q1,t.q2,t.q3,t.q4].map(q=>'<button type="button">'+q+"</button>").join("");
+ $("sabQuick").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>askSab(b.textContent)));}
+function localAnswer(q){
+ const s=q.toLowerCase(),r=R,ar=lang==="ar";
+ const has=(...ws)=>ws.some(w=>/^[a-z0-9 /-]+$/.test(w)?new RegExp("\\b"+w.replace(/ /g,"\\s+")+"\\b").test(s):s.includes(w));
+ if(has("زاوية الانكسار عندي","انعكاسية فريسنل عندي","زاوية بروستر عندي","انعكاس كلي عندي","my refraction angle","my fresnel reflectance","my brewster angle"))
+  return ar?("زاوية انكسارك "+(r.fr.tir?"غير موجودة — انعكاس كلي داخلي":fmt(r.fr.thetaT,2)+"°")+"، انعكاسية فريسنل غير المستقطبة "+fmt(r.fr.R*100,2)+"٪ (Rs ‏"+fmt(r.fr.Rs*100,2)+"٪، Rp ‏"+fmt(r.fr.Rp*100,2)+"٪)، زاوية بروستر "+fmt(r.brewster,2)+"°"+(r.thetaC===null?"، ولا زاوية حرجة لأن n1≤n2.":"، والزاوية الحرجة "+fmt(r.thetaC,2)+"°."))
+           :("Your refraction angle is "+(r.fr.tir?"none — total internal reflection":fmt(r.fr.thetaT,2)+"°")+", unpolarised Fresnel reflectance "+fmt(r.fr.R*100,2)+"% (Rs "+fmt(r.fr.Rs*100,2)+"%, Rp "+fmt(r.fr.Rp*100,2)+"%), Brewster angle "+fmt(r.brewster,2)+"°"+(r.thetaC===null?", and no critical angle since n1≤n2.":", critical angle "+fmt(r.thetaC,2)+"°."));
+ if(has("بعد الصورة عندي","تكبير العدسة عندي","قرص airy عندي","my image distance","my lens magnification","my airy disk"))
+  return ar?("بعد صورتك "+(r.di===null?"عند اللانهاية (الجسم عند البؤرة)":fmt(r.di,2)+" mm")+" بتكبير "+fmt(r.mag,3)+"×، عدد بؤري f/"+fmt(r.fnum,2)+"، وقطر قرص Airy ‏"+fmt(r.airyD,2)+" µm مقابل بكسل "+fmt(r.inputs.pix_um,2)+" µm.")
+           :("Your image distance is "+(r.di===null?"at infinity (object at focal point)":fmt(r.di,2)+" mm")+" with magnification "+fmt(r.mag,3)+"×, f-number f/"+fmt(r.fnum,2)+", and Airy-disk diameter "+fmt(r.airyD,2)+" µm versus pixel "+fmt(r.inputs.pix_um,2)+" µm.");
+ if(has("تباعد الهدب عندي","قدرة الفصل عندي","زاوية المحززة عندي","my fringe spacing","my resolving power","my grating angle"))
+  return ar?("تباعد هدبك "+fmt(r.fringe,3)+" mm (تقريب زاوية صغيرة)، زاوية محززتك "+(r.gratingAng===null?"غير منتشرة (mλ>d)":fmt(r.gratingAng,3)+"°")+"، وقدرة فصلك mN ‏"+(r.resolving===null?"—":fmt(r.resolving,0))+" بعرض خط Δλ ‏"+(r.dLam===null?"—":fmt(r.dLam,4)+" nm")+".")
+           :("Your fringe spacing is "+fmt(r.fringe,3)+" mm (small-angle approx.), grating angle "+(r.gratingAng===null?"non-propagating (mλ>d)":fmt(r.gratingAng,3)+"°")+", resolving power mN "+(r.resolving===null?"—":fmt(r.resolving,0))+" with line width Δλ "+(r.dLam===null?"—":fmt(r.dLam,4)+" nm")+".");
+ if(has("مدى رايلي عندي","خصر الحزمة عندي","my rayleigh range","my beam waist"))
+  return ar?("مدى رايلي عندك "+fmt(r.zR,2)+" mm، نصف قطر الحزمة عند z هو "+fmt(r.wz,3)+" mm، التباعد "+fmt(r.diverg,3)+" mrad، وشدة الذروة "+fmt(r.peakI,2)+" W/cm².")
+           :("Your Rayleigh range is "+fmt(r.zR,2)+" mm, beam radius at z is "+fmt(r.wz,3)+" mm, divergence "+fmt(r.diverg,3)+" mrad, peak intensity "+fmt(r.peakI,2)+" W/cm².");
+ if(has("في الليف عندي","na الليف عندي","رقم v عندي","فتحة عددية عندي","عدد الأنماط عندي","my fibre na","my fiber na","my v-number","my v number"))
+  return ar?(r.na===null?"ليفك لا يوجّه: ncore ≤ nclad فلا NA معرّفة.":("NA ليفك "+fmt(r.na,3)+" بزاوية قبول "+fmt(r.accept,2)+"°"+(r.acceptClipped?" (مقصوصة وموسومة — NA≥1 فزاوية القبول في الهواء غير معرّفة)":"")+"، رقم V ‏"+fmt(r.vNum,2)+" ("+(r.vNum<2.405?"أحادي النمط":"متعدد الأنماط، أنماط تقريبية موسومة "+fmt(r.modes,0))+")، خسارة كلية "+fmt(r.lossDb,2)+" dB وخرج "+fmt(r.pOut,3)+" mW."))
+           :(r.na===null?"Your fibre does not guide: ncore ≤ nclad, so NA is undefined.":("Your fibre NA is "+fmt(r.na,3)+" with acceptance angle "+fmt(r.accept,2)+"°"+(r.acceptClipped?" (clipped and labelled — NA≥1, acceptance in air undefined)":"")+", V-number "+fmt(r.vNum,2)+" ("+(r.vNum<2.405?"single-mode":"multimode, labelled approx. modes "+fmt(r.modes,0))+"), total loss "+fmt(r.lossDb,2)+" dB, output "+fmt(r.pOut,3)+" mW."));
+ if(has("طول التماسك عندي","هدب مايكلسون عندي","انعكاسية الغشاء عندي","my coherence length","my michelson fringes","my film reflectance"))
+  return ar?("طول تماسكك التقريبي الموسوم "+fmt(r.cohMm,3)+" mm، هدب مايكلسون "+fmt(r.michFringes,1)+"، وانعكاسية غشائك "+fmt(r.film.R*100,2)+"٪ مقابل ركيزة عارية "+fmt(r.bare.R*100,2)+"٪.")
+           :("Your labelled approximate coherence length is "+fmt(r.cohMm,3)+" mm, Michelson fringes "+fmt(r.michFringes,1)+", film reflectance "+fmt(r.film.R*100,2)+"% versus bare substrate "+fmt(r.bare.R*100,2)+"%.");
+ if(has("استجابية الكاشف عندي","تيار ضوئي عندي","snr عندي","ضوضاء الطلقة عندي","my detector responsivity","my photocurrent","my snr","my shot noise"))
+  return ar?("استجابية كاشفك "+fmt(r.resp,3)+" A/W، تيارك الضوئي "+fmt(r.iPhoto*1000,3)+" mA، ضوضاء الطلقة "+fmt(r.shot,3)+" A، وSNR ‏"+(r.snr===null?"غير معرّفة":fmt(r.snr,1)+" ("+fmt(r.snrDb,1)+" dB)")+" بضوضاء الطلقة فقط (حد متفائل موسوم).")
+           :("Your detector responsivity is "+fmt(r.resp,3)+" A/W, photocurrent "+fmt(r.iPhoto*1000,3)+" mA, shot noise "+fmt(r.shot,3)+" A, SNR "+(r.snr===null?"undefined":fmt(r.snr,1)+" ("+fmt(r.snrDb,1)+" dB)")+" shot-noise only (labelled optimistic bound).");
+ if(has("ذروة الطيف عندي","fwhm عندي","طيف csv عندي","my spectrum peak","my fwhm"))
+  return csvRes?(ar?((csvDirty?"نتيجة قديمة بعد تعديلك النص — أعد التحليل. ":"")+(csvResultSynthetic?"من العيّنة الاصطناعية الموسومة (ليست قياساتك): ":"من CSV الذي استوردته: ")+"ذروة "+fmt(csvRes.peakVal,1)+"٪ عند "+fmt(csvRes.peakLam,0)+" nm، FWHM ‏"+(csvRes.fwhm===null?"غير محصور ضمن البيانات":fmt(csvRes.fwhm,1)+" nm")+"، مساحة "+fmt(csvRes.area,0)+" nm·٪.")
+                    :((csvDirty?"Stale result after your edit — re-analyse. ":"")+(csvResultSynthetic?"From the labelled synthetic sample (not your measurements): ":"From your imported CSV: ")+"peak "+fmt(csvRes.peakVal,1)+"% at "+fmt(csvRes.peakLam,0)+" nm, FWHM "+(csvRes.fwhm===null?"not bracketed within the data":fmt(csvRes.fwhm,1)+" nm")+", area "+fmt(csvRes.area,0)+" nm·%."))
+               :(ar?"لم تحلّل طيف CSV بعد — الصق سلسلة wavelength_nm,value أو جرّب العيّنة الاصطناعية الموسومة في قسم CSV.":"No spectrum CSV analysed yet — paste a wavelength_nm,value series or try the labelled synthetic sample in the CSV section.");
+ if(/كيف أستخدم المختبر(?=\s*$|\s*[؟?.!…،,؛;:)\]}»"'])/.test(s)||has("how do i use this lab"))
+  return ar?"ابدأ بلوحة التحكم (14 مؤشراً حياً)، ثم غيّر مدخلات الوحدات الثماني: انكسار وفريسنل، عدسة وAiry، حيود ومحززة، حزمة غاوسية، ليف NA/V، غشاء وتماسك، كاشف وSNR، وطيف CSV ذروة/FWHM. كل النماذج المبسطة/التقريبية موسومة وحدودها في قسم النظرية."
+           :"Start at the dashboard (14 live indicators), then change inputs in the eight modules: refraction/Fresnel, lens/Airy, diffraction/grating, Gaussian beam, fibre NA/V, film/coherence, detector/SNR, and spectrum CSV peak/FWHM. All simplified/approximate models are labelled with limits in the theory section.";
+ return null;
+}
+let sabBusy=false;
+async function askSab(q){
+ q=(q||"").trim();if(!q||sabBusy)return;
+ sabMsg(q,"user");$("sabInput").value="";
+ const local=localAnswer(q);
+ if(local){sabMsg(local,"bot");return;}
+ sabBusy=true;$("sabSend").disabled=true;
+ const wait=sabMsg(T[lang].thinking,"bot");
+ try{
+  const ctrl=new AbortController();setTimeout(()=>ctrl.abort(),20000);
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{method:"POST",signal:ctrl.signal,headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({message:q,project:"lab-optics-photonics",lang:lang,history:sabHistory.slice(-10)})});
+  const data=await res.json().catch(()=>({}));
+  if(res.ok&&data.reply){wait.textContent=data.reply;sabHistory.push({role:"user",content:q},{role:"assistant",content:data.reply});}
+  else wait.textContent=T[lang].unavail;
+ }catch(e){wait.textContent=T[lang].unavail;}
+ sabBusy=false;$("sabSend").disabled=false;
+ $("sabMsgs").scrollTop=1e9;
+}
+$("sabForm").addEventListener("submit",e=>{e.preventDefault();askSab($("sabInput").value);});
+$("sabBtn").addEventListener("click",()=>{const p=$("sabPanel"),open=p.classList.toggle("open");$("sabBtn").setAttribute("aria-expanded",open);
+ if(open&&!$("sabMsgs").children.length){const h=sabMsg(T[lang].hello,"bot");h.dataset.hello="1";}if(open)$("sabInput").focus();});
+function closeSab(){$("sabPanel").classList.remove("open");$("sabBtn").setAttribute("aria-expanded","false");$("sabBtn").focus();}
+$("sabClose").addEventListener("click",closeSab);
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("sabPanel").classList.contains("open"))closeSab();});
+document.addEventListener("pointermove",e=>{
+ const b=$("sabBtn").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;
+ document.querySelectorAll("#sabBtn .pupil").forEach(p=>{p.style.transform="translate("+(dx/d*3)+"px,"+(dy/d*3.5)+"px)";});
+},{passive:true});
+document.addEventListener("touchmove",e=>{
+ const t=e.touches&&e.touches[0];if(!t)return;
+ const b=$("sabBtn").getBoundingClientRect(),cx=b.left+b.width/2,cy=b.top+b.height/2;
+ const dx=t.clientX-cx,dy=t.clientY-cy,d=Math.hypot(dx,dy)||1;
+ document.querySelectorAll("#sabBtn .pupil").forEach(p=>{p.style.transform="translate("+(dx/d*3)+"px,"+(dy/d*3.5)+"px)";});
+},{passive:true});
+buildCtl("refraction",$("refractionCtl"));buildCtl("lens",$("lensCtl"));buildCtl("diffraction",$("diffractionCtl"));
+buildCtl("gaussian",$("gaussianCtl"));buildCtl("fibre",$("fibreCtl"));buildCtl("film",$("filmCtl"));
+buildCtl("detector",$("detectorCtl"));
+compute();sampleCsv();applyLang(false);
+let rzT;window.addEventListener("resize",()=>{clearTimeout(rzT);rzT=setTimeout(drawPlots,150);});
+logEv("حُمّل مختبر الهندسة البصرية والفوتونيات — 14 مؤشراً حياً","Optical engineering & photonics lab loaded — 14 live indicators");
+</script>
+<script>
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — مشهد بطل حي + جسيمات أمامية ===== */
+(function(){
+"use strict";
+var THEME="wave",CAP="LAB 22 · OPTICS & PHOTONICS · LIVE";
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+function mkScene(){
+  var host=document.querySelector("header.hero, .hero, header, nav")||document.querySelector(".wrap,main,.container")||document.body;
+  var d=document.createElement("div");d.className="mz-scene";d.setAttribute("aria-hidden","true");
+  d.innerHTML='<canvas></canvas><div class="mz-cap">'+CAP+'</div>';
+  var nav=host.querySelector?host.querySelector("nav.top"):null;
+  if(nav){host.insertBefore(d,nav);}
+  else if(host===document.body||host.classList.contains("wrap")||host.tagName==="MAIN"){host.insertBefore(d,host.firstChild);}
+  else if(host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}
+  return d.querySelector("canvas");
+}
+var cv=mkScene(),ctx=cv.getContext("2d"),W=0,H=0,t=0,raf=0,running=true;
+var pc=document.createElement("canvas");pc.className="mz-particles";pc.setAttribute("aria-hidden","true");
+document.body.appendChild(pc);var px=pc.getContext("2d"),parts=[];
+function resize(){
+  var r=(cv.parentNode||cv).getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  W=Math.max(r.width,50);H=Math.max(r.height,50);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  pc.width=innerWidth;pc.height=innerHeight;
+  var n=Math.min(46,Math.max(20,Math.round(innerWidth/28)));parts=[];
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:1+Math.random()*2.2,s:.25+Math.random()*.7,c:COL[i%COL.length],p:Math.random()*6.28});
+}
+function glow(x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}
+function orbitScene(cx,cy,R){
+  glow(cx,cy,R*1.15,"rgba(56,225,255,.30)");
+  var g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,"#7df3ff");g.addColorStop(.55,"#1d7fd6");g.addColorStop(1,"#062a5e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(190,245,255,.55)";ctx.lineWidth=1;
+  for(var i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(t*.5+i*.63))+.01,R,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+i*R*.36,R*Math.cos(i*.36),R*.16,0,0,6.283);ctx.stroke();}
+  for(var k=0;k<4;k++){var rx=R*(1.45+k*.34),ry=rx*.42,tilt=-.42+k*.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.75;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<3;s++){var a=t*(.55-k*.08)+s*2.09+k,sx=Math.cos(a)*rx,sy=Math.sin(a)*ry;
+      ctx.strokeStyle=COL[k];ctx.setLineDash([4,7]);ctx.lineDashOffset=-t*36;ctx.globalAlpha=.65;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      glow(sx,sy,17,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  var pr=(t*46)%(R*1.9);ctx.strokeStyle="rgba(52,255,178,"+(0.75*(1-pr/(R*1.9)))+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R+pr,0,6.283);ctx.stroke();
+}
+function networkScene(cx,cy,R){
+  var N=11,nodes=[];
+  for(var i=0;i<N;i++){var a=t*.22+i*(6.283/N),rr=R*(1.25+((i*37)%10)/16);
+    nodes.push({x:cx+Math.cos(a)*rr*1.55,y:cy+Math.sin(a)*rr*.72,c:COL[i%COL.length]});}
+  glow(cx,cy,R*1.5,"rgba(138,125,255,.34)");
+  nodes.forEach(function(n,i){
+    ctx.strokeStyle="rgba(56,225,255,.4)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=nodes[(i+1)%N];ctx.strokeStyle="rgba(138,125,255,.30)";
+    ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+    var p=((t*.35)+(i*.17))%1;glow(cx+(n.x-cx)*p,cy+(n.y-cy)*p,13,n.c);
+    glow(n.x,n.y,24,n.c);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(n.x,n.y,4,0,6.283);ctx.fill();});
+  glow(cx,cy,44,"rgba(52,255,178,.8)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(cx,cy,11+Math.sin(t*3)*2,0,6.283);ctx.fill();
+}
+function waveScene(cx,cy,R){
+  for(var k=0;k<5;k++){ctx.strokeStyle=COL[k];ctx.lineWidth=2.6-k*.3;ctx.globalAlpha=.95-k*.13;
+    ctx.shadowColor=COL[k];ctx.shadowBlur=13;ctx.beginPath();
+    for(var x=0;x<=W;x+=5){var y=cy+Math.sin(x*.016+t*(1.6+k*.35)+k*1.25)*(26+k*13)*Math.sin(x/W*Math.PI);
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;}
+  for(var i=0;i<26;i++){var bx=(i/25)*W,bh=Math.abs(Math.sin(t*2.4+i*1.7))*(34+((i*53)%46));
+    ctx.fillStyle=COL[i%COL.length];ctx.globalAlpha=.5;
+    ctx.fillRect(bx-3,H-34-bh,6,bh);ctx.globalAlpha=1;}
+}
+function atomScene(cx,cy,R){
+  glow(cx,cy,R*1.4,"rgba(255,94,168,.30)");
+  for(var k=0;k<4;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k*Math.PI/4+t*.14);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.8;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*.68,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<2;s++){var a=t*(1.1+k*.22)+s*Math.PI,ex=Math.cos(a)*R*1.9,ey=Math.sin(a)*R*.68;
+      glow(ex,ey,19,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ex,ey,4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  glow(cx,cy,52,"rgba(255,209,102,.85)");ctx.fillStyle="#fff7e0";
+  ctx.beginPath();ctx.arc(cx,cy,16+Math.sin(t*3.4)*3,0,6.283);ctx.fill();
+}
+function circuitScene(cx,cy,R){
+  ctx.lineWidth=2;
+  for(var i=0;i<14;i++){var y=24+i*((H-48)/13),x0=(i%3)*70+16;
+    ctx.strokeStyle=COL[i%COL.length];ctx.globalAlpha=.55;ctx.beginPath();
+    ctx.moveTo(x0,y);ctx.lineTo(cx-R+((i*67)%90),y);ctx.lineTo(cx-R+((i*67)%90),cy+((i%5)-2)*26);
+    ctx.lineTo(cx,cy+((i%5)-2)*26);ctx.stroke();ctx.globalAlpha=1;
+    var p=((t*.5)+(i*.13))%1;glow(x0+(cx-x0)*p,y,12,COL[i%COL.length]);}
+  var s=R*1.05;ctx.save();ctx.translate(cx,cy);
+  ctx.fillStyle="rgba(8,24,48,.92)";ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.4;
+  ctx.shadowColor="#38e1ff";ctx.shadowBlur=26;
+  ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(52,255,178,.85)";
+  for(var j=0;j<6;j++){var o=-s/2+12+j*(s-24)/5;
+    ctx.beginPath();ctx.moveTo(o,-s/2);ctx.lineTo(o,-s/2-20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o,s/2);ctx.lineTo(o,s/2+20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s/2,o);ctx.lineTo(-s/2-20,o);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s/2,o);ctx.lineTo(s/2+20,o);ctx.stroke();}
+  glow(0,0,s*.62,"rgba(52,255,178,.55)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(0,0,13+Math.sin(t*3.2)*3,0,6.283);ctx.fill();ctx.restore();
+}
+function codeScene(cx,cy,R){
+  ctx.font="700 17px monospace";ctx.textAlign="center";
+  var glyphs="01<>{}[]();=+-*/#@$%";
+  for(var i=0;i<Math.floor(W/34);i++){var x=20+i*34,sp=44+((i*71)%70),off=(t*sp+i*97)%(H+160);
+    for(var j=0;j<7;j++){var y=off-j*24;if(y<8||y>H-8)continue;
+      ctx.fillStyle=COL[(i+j)%COL.length];ctx.globalAlpha=1-j*.13;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=j===0?14:0;
+      ctx.fillText(glyphs[(i*7+j+Math.floor(t*2))%glyphs.length],x,y);}}
+  ctx.shadowBlur=0;ctx.globalAlpha=1;glow(cx,cy,R*1.2,"rgba(52,255,178,.26)");
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2-8,R=Math.min(W,H)*.27;
+  ({orbit:orbitScene,network:networkScene,wave:waveScene,atom:atomScene,
+    circuit:circuitScene,code:codeScene}[THEME]||networkScene)(cx,cy,R);
+  px.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*1.4+p.p)*.35;
+    if(p.y<-6){p.y=innerHeight+6;p.x=Math.random()*innerWidth;}
+    px.globalAlpha=.55+.45*Math.sin(t*2.6+p.p);px.fillStyle=p.c;
+    px.shadowColor=p.c;px.shadowBlur=9;
+    px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill();});
+  px.globalAlpha=1;px.shadowBlur=0;
+}
+var lastTs=0,sceneVisible=true;
+function loop(ts){if(!running||!sceneVisible){raf=0;return;}if(ts&&lastTs)t+=Math.min(0.05,(ts-lastTs)/1000);lastTs=ts||0;draw();raf=requestAnimationFrame(loop);}
+if(window.IntersectionObserver){new IntersectionObserver(function(en){sceneVisible=en[0].isIntersecting;if(sceneVisible&&running&&!raf&&!reduced){lastTs=0;raf=requestAnimationFrame(loop);}}).observe(cv.parentNode||cv);}
+resize();addEventListener("resize",function(){resize();if(reduced)draw();});
+if(reduced){t=1.2;draw();}
+else{loop();
+  document.addEventListener("visibilitychange",function(){
+    running=!document.hidden;if(running)loop();else cancelAnimationFrame(raf);});}
+})();
+
+
+</script>
+</body>
+</html>

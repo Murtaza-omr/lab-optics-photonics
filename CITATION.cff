@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 22 — Optical Engineering & Photonics Lab"
+abstract: "Interactive bilingual university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): Snell refraction, Fresnel coefficients, Brewster angle and total internal reflection; thin lens, Airy disk and Rayleigh limit; diffraction, interference and grating resolving power; Gaussian beam and Rayleigh range; optical fibre NA and V-number; thin-film reflectance, coherence length and Michelson fringes; radiometry, photodetector responsivity, shot noise, SNR and Planck spectrum; and measured-spectrum CSV peak/FWHM analysis. Simplified and approximate models are labelled with documented limits."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-25"
+url: "https://murtaza-omr.github.io/lab-optics-photonics/"
+repository-code: "https://github.com/Murtaza-omr/lab-optics-photonics"
+license: MIT
+keywords:
+  - optics
+  - photonics
+  - Fresnel
+  - Gaussian beam
+  - optical fibre
+  - thin film
+  - photodetector
+  - diffraction grating
